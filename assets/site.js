@@ -15,6 +15,34 @@ document.addEventListener('click', function (event) {
 
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Privacy and Support on wide screens: the section list marks the section being read, the last
+// heading that has passed a line 120 px below the top of the window. The observer only says
+// when a heading crosses that line (its root reaches far above the window); then the headings'
+// positions decide.
+(function () {
+  var links = document.querySelectorAll('.toc a');
+  if (!links.length || !window.IntersectionObserver) return;
+  var line = 120;
+  var heads = Array.prototype.map.call(links, function (a) { return document.getElementById(a.hash.slice(1)); });
+  function update() {
+    var n = -1;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) n = i; });
+    // At the bottom of the page the last headings never reach the line: then the section the
+    // reader jumped to, if it is on screen, or else the last one on screen.
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      var jumped = heads.indexOf(document.getElementById(location.hash.slice(1)));
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < innerHeight && jumped < 0) n = i; });
+      if (jumped >= 0 && heads[jumped].getBoundingClientRect().top < innerHeight) n = jumped;
+    }
+    links.forEach(function (a, i) { if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  var crossing = new IntersectionObserver(update, { rootMargin: '100000px 0px ' + (line - innerHeight) + 'px 0px' });
+  heads.forEach(function (h) { if (h) crossing.observe(h); });
+  var foot = document.querySelector('.foot');
+  if (foot) new IntersectionObserver(update).observe(foot);
+  addEventListener('hashchange', update);
+})();
+
 // The home page's hero: three slides in a row that scrolls sideways and snaps, so a phone
 // swipes it natively. This adds the dots and arrows under the button, keeps them in step with
 // the slide in view, and hides the slides out of view from assistive tech. No autoplay.
