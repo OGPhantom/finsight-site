@@ -16,9 +16,9 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Commissioner-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../assets/phone.css?v=bd3cf666">
-<link rel="stylesheet" href="../assets/site.css?v=c79304fe">
+<link rel="stylesheet" href="../assets/site.css?v=34932f38">
 <script src="../assets/phone.js?v=40896cf3" defer></script>
-<script src="../assets/site.js?v=e5a27bbc" defer></script>
+<script src="../assets/site.js?v=ff1a8461" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinSight">
 <meta property="og:title" content="FinSight: приватний облік витрат на iPhone">
@@ -99,18 +99,31 @@
   <section class="card rv" id="apple-pay">
     <h2>Оплати Apple Pay записуються самі</h2>
     <p>Автоматизація у «Швидких командах» записує кожну безконтактну оплату Apple Pay з будь-якого банку, не відкриваючи застосунок.</p>
-    <div class="demo" aria-hidden="true" data-play="log">
-      <div class="day"><span>Учора</span><span class="num" data-tick="0 330" data-at="150 1150">1 248,00 ₴</span></div>
+    <div class="demo pay" aria-hidden="true" data-play="pay">
+      <div class="pay-top">
+        <div class="tap"><span class="wallet"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6.5a5 5 0 0 1 0 7M10 4.5a8 8 0 0 1 0 11M13 3a10.5 10.5 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><b>Apple Pay</b></span><span class="reader"><span class="waves"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6.5a5 5 0 0 1 0 7M10 4.5a8 8 0 0 1 0 11M13 3a10.5 10.5 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ok"><svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
+        <div class="banner"><img src="../img/icon-96.png" alt="" width="36" height="36"><div><b>FinSight · Додати витрату</b><span class="num">Додано 18,00 € · Airalo</span></div></div>
+      </div>
+      <div class="day"><span>Учора</span><span class="num" data-tick="330" data-at="1650">1 248,00 ₴</span></div>
       <div class="row new"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Подорожі · 18,00 €<span class="tag">Apple Pay</span></small></div><div class="amt num">≈ 918,00 ₴<small>18:02</small></div></div>
-      <div class="row" style="--i:1"><span class="glyph" style="--k:var(--c-dining)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v5a2 2 0 0 0 4 0V2M7 2v14M13 2c-1.6 1.2-2.3 3.4-2.3 5.6H13V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Пузата Хата</b><small>Ресторани · готівка</small></div><div class="amt num">245,00 ₴<small>13:15</small></div></div>
-      <div class="row" style="--i:0"><span class="glyph" style="--k:var(--c-coffee)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7h9v3.5A4 4 0 0 1 8 14.5H7a4 4 0 0 1-4-4V7Zm9 1h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 16h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>Арома Кава</b><small>Кава · готівка</small></div><div class="amt num">85,00 ₴<small>08:15</small></div></div>
+      <div class="row"><span class="glyph" style="--k:var(--c-dining)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v5a2 2 0 0 0 4 0V2M7 2v14M13 2c-1.6 1.2-2.3 3.4-2.3 5.6H13V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Пузата Хата</b><small>Ресторани · готівка</small></div><div class="amt num">245,00 ₴<small>13:15</small></div></div>
+      <div class="row"><span class="glyph" style="--k:var(--c-coffee)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7h9v3.5A4 4 0 0 1 8 14.5H7a4 4 0 0 1-4-4V7Zm9 1h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 16h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>Арома Кава</b><small>Кава · готівка</small></div><div class="amt num">85,00 ₴<small>08:15</small></div></div>
     </div>
   </section>
   <section class="card rv" id="currencies" style="--i:1">
     <h2>Оплата в іншій валюті</h2>
     <p>FinSight перераховує її за публічним курсом monobank і позначає ≈. Впиши суму, яку списав банк, – і ≈ зникне.</p>
-    <div class="demo solo" aria-hidden="true" data-play="fx">
-      <div class="row"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Подорожі · 18,00 €</small></div><div class="amt num"><span class="fx"><span class="fx-from">18,00 €</span><span class="fx-to" data-tick="0" data-at="700">≈ 918,00 ₴</span></span><small>18:02</small></div></div>
+    <div class="demo edit" aria-hidden="true" data-play="fx">
+      <div class="sheet">
+        <span class="grab"></span>
+        <div class="sh-head"><span class="sh-x"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Витрата</b></div>
+        <p class="sh-paid num">Оплачено <b>18,00 €</b> · Apple Pay</p>
+        <p class="sh-amt num"><span class="fx"><span class="fx-from">18,00 €</span><span class="fx-to"><span class="apx">≈</span><span data-tick="18" data-at="700">918</span><span class="sign">₴</span></span></span></p>
+        <p class="sh-est num">Пораховано автоматично за курсом monobank: 51,00 ₴ за 1 €. Якщо сума інша – впиши свою</p>
+        <div class="sh-row"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8.2 4.7 4h10.6l1.2 4.2M3.5 8.2a2.2 2.2 0 0 0 4.3 0 2.2 2.2 0 0 0 4.4 0 2.2 2.2 0 0 0 4.3 0M4.5 9.8V16h11V9.8M8.2 16v-3.8h3.6V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Продавець</span><span class="v">Airalo</span></div>
+        <div class="sh-row"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10.5V4.2a.7.7 0 0 1 .7-.7h6.3l6 6-7 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Категорія</span><span class="v"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Подорожі<i><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></div>
+        <div class="sh-row"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Дата й час</span><span class="v chip num">Учора, 18:02</span></div>
+      </div>
     </div>
   </section>
 </div>

@@ -144,10 +144,10 @@ var phoneKit = window.FinSightPhone && window.FinSightPhone.version ? window.Fin
 
 // Motion. The markup is the final state; this rewinds each [data-play] block (.is-armed) and
 // plays it (.is-playing) once, when it enters the view. One IntersectionObserver for all of it.
-// Blocks: "" reveal only, "log" rows with a ticking total, "fx" € → ≈ ₴, "ask" typed search,
-// "fill" the privacy headline word by word, "phone" a live phone (its first frame while armed,
-// its scene when played). With reduced motion the CSS fades instead, no figure counts, nothing
-// types and the phones keep their finished frame.
+// Blocks: "" reveal only, "pay" the Apple Pay moment with a ticking total, "fx" € → ≈ ₴ in the
+// edit sheet, "ask" typed search, "fill" the privacy headline word by word, "phone" a live phone
+// (its first frame while armed, its scene when played). With reduced motion the CSS fades
+// instead, no figure counts, nothing types and the phones keep their finished frame.
 (function () {
   var blocks = document.querySelectorAll('[data-play]');
   if (!blocks.length || !window.IntersectionObserver) return;
