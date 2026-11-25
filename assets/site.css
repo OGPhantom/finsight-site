@@ -268,7 +268,7 @@ img { max-width: 100%; }
 }
 
 /* At 320–370 px the brand and the switcher share the first row, the pages the second. */
-@media (width < 380px) {
+@media (max-width: 379.98px) {
   .top { column-gap: 4px; }
   .brand { gap: 7px; font-size: 20px; }
   .brand img { width: 28px; height: 28px; }
@@ -277,7 +277,7 @@ img { max-width: 100%; }
   .lang a { margin: -2px 0; }
 }
 
-@media (width >= 720px) {
+@media (min-width: 720px) {
   .top { padding-top: 20px; padding-bottom: 20px; }
   .pages { order: 0; flex-basis: auto; margin: 0 8px 0 0; }
 }
@@ -398,7 +398,7 @@ code {
 
 .actions { margin: 28px 0 0; }
 
-@media (width >= 720px) {
+@media (min-width: 720px) {
   main { padding-bottom: 96px; }
   body:not(.home) main.wrap { padding: 48px 40px 56px; margin-bottom: 96px; }
   h1 { font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 16px; }
@@ -409,7 +409,7 @@ code {
 .doc { flex: 1 0 auto; }
 .toc { display: none; }
 
-@media (width >= 1100px) {
+@media (min-width: 1100px) {
   .doc {
     display: grid;
     grid-template-columns: minmax(180px, 1fr) minmax(0, calc(var(--column) + 80px)) minmax(0, 1fr);
@@ -455,7 +455,7 @@ code {
   }
 }
 
-@media (width >= 1100px) and (hover: hover) {
+@media (min-width: 1100px) and (hover: hover) {
   .toc a:hover { color: var(--ink); }
 }
 
@@ -776,7 +776,7 @@ code {
 .sh-row > span:first-of-type { flex: 1 0 auto; white-space: nowrap; }
 .sh-row .v { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; white-space: nowrap; }
 .sh-row .v i { display: flex; color: var(--faint); }
-.sh-row .glyph { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--k) 16%, transparent); color: var(--k); }
+.sh-row .glyph { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgb(127 127 127 / 0.14); background: color-mix(in srgb, var(--k) 16%, transparent); color: var(--k); }
 .sh-row .glyph svg { width: 15px; height: 15px; }
 .sh-row .chip { padding: 6px 12px; border-radius: 10px; background: var(--pill); }
 
@@ -1022,7 +1022,7 @@ code {
 .closing img { width: 80px; height: 80px; border-radius: 18px; display: block; margin: 0 auto 18px; }
 .closing p { margin: 10px 0 0; font-size: 19px; color: var(--muted); text-wrap: balance; }
 
-@media (width >= 720px) {
+@media (min-width: 720px) {
   .home main { gap: 32px; }
   .slide { grid-template-columns: 1.1fr 0.9fr; column-gap: 24px; padding: 64px var(--pad) 0; min-height: 560px; }
   .slide .copy { grid-column: 1; grid-row: 1; padding-bottom: 64px; }
@@ -1045,7 +1045,7 @@ code {
   .closing { padding-top: 56px; }
 }
 
-@media (width < 720px) {
+@media (max-width: 719.98px) {
   .links a span { display: none; }
 }
 
