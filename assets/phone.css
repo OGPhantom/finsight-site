@@ -9,6 +9,7 @@
   --fs-amber: #FFC861; --fs-amber-ink: #8F5A00;
   --fs-ink: #111218; --fs-muted: #5D6070; --fs-faint: #6F7283; --fs-line: #E7E8EE;
   --fs-indigo: #3A3FCF; --fs-indigo-fill: #3A3FCF; --fs-bar: #D7D9F2; --fs-positive: #2E7244;
+  --fs-edge-72: rgb(255 255 255 / 0.72); --fs-edge-55: rgb(255 255 255 / 0.55);   /* --fs-sheet at 72 % and 55 %, where color-mix is missing */
   --fs-sheet: #FFFFFF; --fs-pill: #F1F2F6; --fs-track: #ECEDF3; --fs-rest: #C9CBD6; --fs-raised: #FFFFFF;
   --fs-glass: rgb(255 255 255 / 0.16); --fs-on-field-2: rgb(255 255 255 / 0.86);
   --fs-switch: #FFFFFF; --fs-switch-edge: transparent; --fs-switch-shadow: 0 6px 18px rgb(20 22 80 / 0.18);
@@ -34,6 +35,7 @@
     --fs-amber-ink: #FFC861;
     --fs-ink: #ECEDF5; --fs-muted: #A3A6B8; --fs-faint: #878A9C; --fs-line: #23253A;
     --fs-indigo: #A9ACFF; --fs-bar: #262839; --fs-positive: #6FD08F;
+    --fs-edge-72: rgb(14 15 23 / 0.72); --fs-edge-55: rgb(14 15 23 / 0.55);
     --fs-sheet: #0E0F17; --fs-pill: #1D1F2E; --fs-track: #262839; --fs-rest: #6B6E82; --fs-raised: #181A27;
     --fs-glass: rgb(255 255 255 / 0.14);
     --fs-switch: #1A1C2A; --fs-switch-edge: rgb(255 255 255 / 0.08); --fs-switch-shadow: 0 6px 18px rgb(0 0 0 / 0.4);
@@ -219,6 +221,7 @@
 /* ───────── the tab bar of iOS 26: four tabs in a glass pill, the search circle beside it ───────── */
 .fs-edge {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 19; height: 118px; pointer-events: none;
+  background: linear-gradient(to top, var(--fs-edge-72) 0%, var(--fs-edge-55) 50%, transparent 100%);
   background: linear-gradient(to top,
     color-mix(in srgb, var(--fs-sheet) 72%, transparent) 0%,
     color-mix(in srgb, var(--fs-sheet) 55%, transparent) 50%,

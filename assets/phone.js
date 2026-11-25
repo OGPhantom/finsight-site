@@ -130,12 +130,24 @@
   /* "{0} of {1}": the text is escaped, the values are HTML */
   const tpl = (s, ...vals) => esc(s).replace(/\{(\d)\}/g, (_, i) => (vals[+i] == null ? '' : vals[+i]));
   const sum = list => Math.round(list.reduce((a, r) => a + r.a, 0) * 100) / 100;
+  /* a currency format with the narrow sign («₴», not «UAH»); an engine without narrowSymbol (Safari before 14.1)
+     gets the plain symbol format with its currency part swapped for the sign, so nothing throws */
+  const NARROW = { UAH: '₴', EUR: '€', USD: '$', GBP: '£' };
+  function currencyFormat(locale, cur, digits) {
+    const o = { style: 'currency', currency: cur, minimumFractionDigits: digits, maximumFractionDigits: digits };
+    try { return new Intl.NumberFormat(locale, Object.assign({ currencyDisplay: 'narrowSymbol' }, o)); } catch (e) { /* below */ }
+    const nf = new Intl.NumberFormat(locale, o);
+    const sign = NARROW[cur];
+    if (!sign || !nf.formatToParts) return nf;
+    /* «UAH 1,234.50» → «₴1,234.50»: a letter code before the number loses the space after it, as the narrow sign does */
+    return { format: v => nf.formatToParts(v).map((p, i, all) => (p.type === 'currency' ? sign
+      : p.type === 'literal' && /^\s+$/.test(p.value) && i && all[i - 1].type === 'currency' && /^[A-Z]{3}$/.test(all[i - 1].value) ? '' : p.value)).join('') };
+  }
   function formatter(d) {
     const nfs = {};
     const nf = (digits, cur) => {
       const key = digits + (cur || '');
-      return nfs[key] || (nfs[key] = new Intl.NumberFormat(d.locale, { style: 'currency', currency: cur || d.currency || 'UAH',
-        currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits, maximumFractionDigits: digits }));
+      return nfs[key] || (nfs[key] = currencyFormat(d.locale, cur || d.currency || 'UAH', digits));
     };
     const pf = new Intl.NumberFormat(d.locale, { style: 'percent', maximumFractionDigits: 0 });
     const f = {
