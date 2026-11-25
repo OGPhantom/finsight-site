@@ -15,6 +15,11 @@ document.addEventListener('click', function (event) {
 
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// The live phones of the home pages (assets/phone.js, loaded before this file). They never play by
+// themselves: the hero plays the current slide's phone, the motion system below a card's phone.
+// With reduced motion they keep their finished frame.
+var phoneKit = window.FinSightPhone && window.FinSightPhone.version ? window.FinSightPhone : null;
+
 // Privacy and Support on wide screens: the section list marks the section being read, the last
 // heading that has passed a line 120 px below the top of the window. The observer only says
 // when a heading crosses that line (its root reaches far above the window); then the headings'
@@ -57,6 +62,19 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (slides.length < 2) return;
   var current = 0;
 
+  // Each slide's phone plays its scene when the slide becomes the current one; the one it leaves
+  // goes back to its first frame, ready to play when it comes round again.
+  var phones = Array.prototype.map.call(slides, function (slide) { return slide.querySelector('[data-phone]'); });
+  var playing = -1;
+  function phoneTo(n) {
+    if (!phoneKit || reduceMotion.matches || n === playing) return;
+    var left = playing;
+    playing = n;
+    if (phones[n]) phoneKit.play(phones[n]);
+    // once the slide that was current has scrolled out of sight
+    if (left >= 0 && phones[left]) setTimeout(function () { if (playing !== left) phoneKit.reset(phones[left]); }, 700);
+  }
+
   function mark(n) {
     current = n;
     // Focus inside a slide that goes out of view (the track also scrolls by arrow keys and
@@ -74,6 +92,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       if (!on) { slides[i].setAttribute('aria-hidden', 'true'); slides[i].inert = true; }
       if (dots[i]) dots[i].setAttribute('aria-current', on ? 'true' : 'false');
     }
+    phoneTo(n);
   }
 
   function go(n) {
@@ -116,6 +135,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   hero.classList.add('has-controls');
   controls.hidden = false;
+  if (phoneKit && !reduceMotion.matches) phones.forEach(function (phone, i) { if (phone && i) phoneKit.reset(phone); });
   mark(0);
   place();
   if (window.ResizeObserver) new ResizeObserver(place).observe(hero);
@@ -125,8 +145,9 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 // Motion. The markup is the final state; this rewinds each [data-play] block (.is-armed) and
 // plays it (.is-playing) once, when it enters the view. One IntersectionObserver for all of it.
 // Blocks: "" reveal only, "log" rows with a ticking total, "fx" € → ≈ ₴, "ask" typed search,
-// "fill" the privacy headline word by word. With reduced motion the CSS fades instead, no
-// figure counts and nothing types.
+// "fill" the privacy headline word by word, "phone" a live phone (its first frame while armed,
+// its scene when played). With reduced motion the CSS fades instead, no figure counts, nothing
+// types and the phones keep their finished frame.
 (function () {
   var blocks = document.querySelectorAll('[data-play]');
   if (!blocks.length || !window.IntersectionObserver) return;
@@ -223,6 +244,11 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var plays = [];
   function play(block) {
     var item = plays[block.dataset.playIndex];
+    if (block.dataset.play === 'phone') {
+      block.classList.remove('is-armed');
+      if (phoneKit && !still) phoneKit.play(block);
+      return;
+    }
     if (block.dataset.play === 'ask' && !still) setTimeout(function () { ask(block, item.ticks); }, 300);
     else start(block, item.ticks);
   }
@@ -242,6 +268,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var ticks = still ? [] : own(block, '[data-tick]').map(ticker).filter(Boolean);
     ticks.forEach(function (t) { t.arm(); });
     if (block.dataset.play === 'fill' && !still) words(block.querySelector('h2'));
+    if (block.dataset.play === 'phone' && phoneKit && !still) phoneKit.reset(block);
     if (block.dataset.play === 'ask' && !still) {
       var q = block.querySelector('.q');
       var typed = block.querySelector('.typed');

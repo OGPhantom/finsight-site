@@ -558,19 +558,20 @@ code {
   .pill.light:hover { background: var(--amber); }
 }
 
-.shot {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  height: clamp(300px, 80vw, 420px);
+/* A live phone (assets/phone.css, phone.js) shown from the top: the figure is the crop window
+   (--crop device points of the 864) and the cut dissolves over --fade instead of ending hard.
+   The phones are as wide as the box lets them be, so the app's text stays readable on a phone. */
+.shot.phone { display: flex; justify-content: center; min-width: 0; }
+.shot.phone .fs-phone {
+  --crop: 560;
+  --fade: 88px;
+  aspect-ratio: 410 / var(--crop);
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
 }
-
-.shot img {
-  display: block;
-  width: min(330px, 86%);
-  height: auto;
-}
+/* The hero's phone: on a phone it reaches 8 px from the card's edges. */
+.slide .shot.phone { margin: 0 calc(8px - var(--pad)); }
 
 /* Dots and arrows right under the button, above the phone: the top is set by site.js. */
 .controls {
@@ -780,7 +781,8 @@ code {
   overflow: hidden;
 }
 
-.split .shot { height: clamp(320px, 84vw, 460px); }
+.split .shot.phone { margin: 0 calc(8px - var(--pad)); }
+.split .shot.phone .fs-phone { --crop: 520; max-width: 400px; }
 
 .checks {
   list-style: none;
@@ -828,8 +830,9 @@ code {
 }
 
 .phonecard { padding-bottom: 0; overflow: hidden; display: flex; flex-direction: column; }
-.phonecard .shot { margin-top: 28px; height: clamp(280px, 72vw, 400px); background: var(--inset); border-radius: var(--r-inset) var(--r-inset) 0 0; padding-top: 28px; }
-.phonecard .shot img { width: min(290px, 80%); }
+/* The phone stands in an inset that runs to the card's bottom edge (edge to edge on a phone). */
+.phonecard .shot.phone { margin: 28px calc(-1 * var(--pad)) 0; padding: 20px 8px 0; background: var(--inset); }
+.phonecard .shot.phone .fs-phone { --crop: 500; max-width: 360px; }
 
 /* Search: the app's answer card, drawn. */
 .asks { display: flex; flex-direction: column; }
@@ -968,14 +971,17 @@ code {
   .slide { grid-template-columns: 1.1fr 0.9fr; column-gap: 24px; padding: 64px var(--pad) 0; min-height: 560px; }
   .slide .copy { grid-column: 1; grid-row: 1; padding-bottom: 64px; }
   .has-controls .slide .copy { padding-bottom: 120px; }
-  .slide .shot { grid-column: 2; grid-row: 1 / -1; height: auto; align-self: end; max-height: 520px; }
+  .slide .shot.phone { grid-column: 2; grid-row: 1 / -1; align-self: end; margin: 0; }
+  .slide .shot.phone .fs-phone { --crop: 600; max-width: 380px; }
   .controls { right: auto; justify-content: flex-start; gap: 20px; }
   .grid2 { grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { padding: 44px var(--pad); }
   .hero h1, .hero h2 { max-width: 13ch; }
   .split { grid-template-columns: 1fr 0.85fr; gap: 32px; padding-bottom: 0; }
   .split .copy { align-self: center; padding-bottom: 44px; }
-  .split .shot { height: 480px; align-self: end; }
+  .split .shot.phone { align-self: end; margin: 0; }
+  .split .shot.phone .fs-phone { --crop: 560; max-width: 360px; }
+  .phonecard .shot.phone { margin: 28px 0 0; padding: 28px 24px 0; border-radius: var(--r-inset) var(--r-inset) 0 0; }
   .phonecard { padding-bottom: 0; }
   .band { padding: 56px var(--pad); }
   .band ul { grid-template-columns: repeat(3, 1fr); gap: 16px; }
