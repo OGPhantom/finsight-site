@@ -412,26 +412,47 @@ code {
   color: var(--on-field);
 }
 
-.slides { display: grid; }
+/* The slides sit side by side in a row that scrolls sideways and snaps: a phone swipes it
+   natively, and without JavaScript every slide is still there. The copy of all three shares
+   one row (subgrid), so the text is top-aligned and nothing jumps between slides. */
+.slides {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  grid-template-rows: auto 1fr;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slides::-webkit-scrollbar { display: none; }
 
 .slide {
-  grid-area: 1 / 1;
+  grid-row: span 2;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  padding: 36px 24px 0;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 450ms var(--ease-out), visibility 0s linear 450ms;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 36px var(--pad) 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
-.slide.is-on {
-  visibility: visible;
-  opacity: 1;
-  transition: opacity 450ms var(--ease-out), visibility 0s;
-}
+.slide .copy { min-width: 0; padding-bottom: 32px; }
 
-.slide .copy { min-width: 0; }
+/* Room under the button for the dots and arrows (placed there by site.js). */
+.has-controls .slide .copy { padding-bottom: 100px; }
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .ctx {
   margin: 0 0 12px;
@@ -495,36 +516,48 @@ code {
   height: auto;
 }
 
+/* Dots and arrows right under the button, above the phone: the top is set by site.js. */
 .controls {
+  position: absolute;
+  top: var(--controls-top, auto);
+  left: var(--pad);
+  right: var(--pad);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 24px 20px;
+  pointer-events: none;
 }
 
-.dots { display: flex; }
+.controls > * { pointer-events: auto; }
+
+.dots { display: flex; margin-left: -12px; }
 
 .dots button {
-  width: 28px;
+  width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
+  border-radius: 999px;
   background: transparent;
   cursor: pointer;
   display: grid;
   place-items: center;
 }
 
+.dots button + button { margin-left: -12px; }
+
 .dots button::after {
   content: "";
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.4);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.45);
+  transition: width 300ms var(--ease-out), background-color 300ms var(--ease-out);
 }
 
-.dots button[aria-current="true"]::after { background: #FFFFFF; }
+/* The current dot widens into a pill. */
+.dots button[aria-current="true"]::after { width: 24px; background: #FFFFFF; }
 
 .arrows { display: flex; gap: 8px; }
 
@@ -855,10 +888,11 @@ code {
 
 @media (width >= 720px) {
   .home main { gap: 32px; }
-  .slide { grid-template-columns: 1.1fr 0.9fr; gap: 24px; padding: 64px 56px 0; min-height: 560px; }
-  .slide .copy { align-self: center; padding-bottom: 72px; }
-  .slide .shot { height: auto; align-self: end; max-height: 520px; }
-  .controls { position: absolute; left: 0; bottom: 0; padding: 0 56px 28px; justify-content: flex-start; gap: 20px; }
+  .slide { grid-template-columns: 1.1fr 0.9fr; column-gap: 24px; padding: 64px var(--pad) 0; min-height: 560px; }
+  .slide .copy { grid-column: 1; grid-row: 1; padding-bottom: 64px; }
+  .has-controls .slide .copy { padding-bottom: 120px; }
+  .slide .shot { grid-column: 2; grid-row: 1 / -1; height: auto; align-self: end; max-height: 520px; }
+  .controls { right: auto; justify-content: flex-start; gap: 20px; }
   .grid2 { grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { padding: 44px var(--pad); }
   .hero h1, .hero h2 { max-width: 13ch; }
@@ -876,9 +910,10 @@ code {
   .links a span { display: none; }
 }
 
+/* Reduced motion: things change by fading, not by moving or growing. */
 @media (prefers-reduced-motion: reduce) {
-  .slide, .slide.is-on { transition: none; }
-  .button { transition: none; }
+  .dots button::after, .links a::after { transition: background-color 300ms linear, opacity 300ms linear; }
+  .pill:active, .button:active, .arrows button:active, .links a:active { transform: none; opacity: 0.8; }
 }
 
 /* ───────────── footer ───────────── */
