@@ -431,7 +431,9 @@ code {
     top: 0;
     max-height: 100vh;
     overflow-y: auto;
-    padding: 32px 0;
+    /* room for the links' focus ring (2 px at 3 px), which the scrolling box would clip */
+    padding: 32px 6px;
+    margin: 0 -6px;
   }
 
   .toc ol { list-style: none; margin: 0; padding: 0; }
@@ -606,8 +608,6 @@ code {
   place-items: center;
 }
 
-.dots button + button { margin-left: -12px; }
-
 .dots button::after {
   content: "";
   width: 8px;
@@ -721,7 +721,6 @@ code {
 .card > .demo { margin-top: auto; }
 .card > p:has(+ .demo) { margin-bottom: 24px; }
 
-/* One row on its own: the inset grows to the card's height and holds the row in its middle. */
 /* Apple Pay: the Wallet card meets the reader, the automation's banner drops in its place, and
    the payment lands at the top of yesterday. The markup is the last moment: banner and row. */
 .pay-top { display: grid; margin: 10px 0 4px; }
