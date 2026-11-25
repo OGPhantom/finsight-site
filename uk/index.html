@@ -15,8 +15,8 @@
 <link rel="icon" type="image/png" href="../img/icon-96.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Commissioner-ExtraBold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=fca8123a">
-<script src="../assets/site.js?v=fd4d7c83" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=826ccd1b">
+<script src="../assets/site.js?v=1820e0b4" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinSight">
 <meta property="og:title" content="FinSight: приватний облік витрат на iPhone">
@@ -87,57 +87,57 @@
   </div>
 </section>
 
-<ul class="facts">
-    <li>Скоро в App Store</li>
-    <li>Без облікового запису</li>
-    <li>Дані не збираються</li>
+<ul class="facts" data-play>
+    <li class="rv" style="--i:0">Скоро в App Store</li>
+    <li class="rv" style="--i:1">Без облікового запису</li>
+    <li class="rv" style="--i:2">Дані не збираються</li>
 </ul>
 
-<div class="grid2" id="features">
-  <section class="card" id="apple-pay">
+<div class="grid2" id="features" data-play>
+  <section class="card rv" id="apple-pay">
     <h2>Оплати Apple Pay записуються самі</h2>
     <p>Автоматизація у «Швидких командах» записує кожну безконтактну оплату Apple Pay з будь-якого банку, не відкриваючи застосунок.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="day"><span>Учора</span><span class="num">1 248,00 ₴</span></div>
-      <div class="row"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Подорожі · 18,00 €<span class="tag">Apple Pay</span></small></div><div class="amt num">≈ 918,00 ₴<small>18:02</small></div></div>
-      <div class="row"><span class="glyph" style="--k:var(--c-dining)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v5a2 2 0 0 0 4 0V2M7 2v14M13 2c-1.6 1.2-2.3 3.4-2.3 5.6H13V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Пузата Хата</b><small>Ресторани · готівка</small></div><div class="amt num">245,00 ₴<small>13:15</small></div></div>
-      <div class="row"><span class="glyph" style="--k:var(--c-coffee)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7h9v3.5A4 4 0 0 1 8 14.5H7a4 4 0 0 1-4-4V7Zm9 1h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 16h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>Арома Кава</b><small>Кава · готівка</small></div><div class="amt num">85,00 ₴<small>08:15</small></div></div>
+    <div class="demo" aria-hidden="true" data-play="log">
+      <div class="day"><span>Учора</span><span class="num" data-tick="0 330" data-at="150 1150">1 248,00 ₴</span></div>
+      <div class="row new"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Подорожі · 18,00 €<span class="tag">Apple Pay</span></small></div><div class="amt num">≈ 918,00 ₴<small>18:02</small></div></div>
+      <div class="row" style="--i:1"><span class="glyph" style="--k:var(--c-dining)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v5a2 2 0 0 0 4 0V2M7 2v14M13 2c-1.6 1.2-2.3 3.4-2.3 5.6H13V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Пузата Хата</b><small>Ресторани · готівка</small></div><div class="amt num">245,00 ₴<small>13:15</small></div></div>
+      <div class="row" style="--i:0"><span class="glyph" style="--k:var(--c-coffee)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7h9v3.5A4 4 0 0 1 8 14.5H7a4 4 0 0 1-4-4V7Zm9 1h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 16h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>Арома Кава</b><small>Кава · готівка</small></div><div class="amt num">85,00 ₴<small>08:15</small></div></div>
     </div>
   </section>
-  <section class="card" id="currencies">
+  <section class="card rv" id="currencies" style="--i:1">
     <h2>Оплата в іншій валюті</h2>
     <p>FinSight перераховує її за публічним курсом monobank і позначає ≈. Впиши суму, яку списав банк, – і ≈ зникне.</p>
-    <div class="demo solo" aria-hidden="true">
-      <div class="row"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Подорожі · 18,00 €</small></div><div class="amt num">≈ 918,00 ₴<small>18:02</small></div></div>
+    <div class="demo solo" aria-hidden="true" data-play="fx">
+      <div class="row"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Подорожі · 18,00 €</small></div><div class="amt num"><span class="fx"><span class="fx-from">18,00 €</span><span class="fx-to" data-tick="0" data-at="700">≈ 918,00 ₴</span></span><small>18:02</small></div></div>
     </div>
   </section>
 </div>
 
-<section class="card split" id="reports">
+<section class="card split rv" id="reports" data-play>
   <div class="copy">
     <h2>Звіт за кожен місяць – сам</h2>
     <p>Цифри FinSight рахує на твоєму iPhone. Якщо є Apple Intelligence, модель Apple на пристрої додає короткий коментар.</p>
     <ul class="checks">
-          <li class="num">Найбільша категорія: Продукти, 31 %</li>
-          <li class="num">Найбільша покупка: 3 200,00 ₴ в Укрзалізниці</li>
-          <li class="num">Підписки: 806 ₴ за 4 сервіси</li>
+          <li class="num rv" style="--i:1">Найбільша категорія: Продукти, 31 %<span class="bar" style="--v:0.31" aria-hidden="true"></span></li>
+          <li class="num rv" style="--i:2">Найбільша покупка: 3 200,00 ₴ в Укрзалізниці</li>
+          <li class="num rv" style="--i:3">Підписки: 806 ₴ за 4 сервіси</li>
     </ul>
   </div>
   <div class="shot"><img src="../img/screens/uk-03-report.webp" alt="Звіт FinSight за жовтень 2026: 14 657,20 ₴, найбільша категорія – Продукти, 31 %" width="610" height="1064" loading="lazy"></div>
 </section>
 
-<div class="grid2">
-  <section class="card phonecard" id="analytics">
+<div class="grid2" data-play>
+  <section class="card phonecard rv" id="analytics">
     <h2>Куди пішли гроші</h2>
     <p>Категорії й магазини за будь-який період, у порівнянні з попереднім місяцем.</p>
     <div class="shot"><img src="../img/screens/uk-04-analytics.webp" alt="Аналітика FinSight: куди пішли гроші в листопаді, першими Покупки" width="610" height="1064" loading="lazy"></div>
   </section>
-  <section class="card asks" id="search">
+  <section class="card asks rv" id="search" style="--i:1">
     <h2>Питай звичайними словами</h2>
     <p>Напиши питання в Пошуку, і FinSight відповість за твоїми ж витратами, на твоєму iPhone.</p>
-    <div class="demo ask" role="img" aria-label="Пошук FinSight відповідає на «скільки на каву в жовтні»: 175 ₴, 2 покупки">
-      <div class="field-q"><span class="q"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>скільки на каву в жовтні</span></div>
-      <div class="answer"><div><b class="num">Кава у жовтні – 175 ₴, 2 покупки</b><small>Відкрити в Аналітиці</small></div><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="demo ask" role="img" aria-label="Пошук FinSight відповідає на «скільки на каву в жовтні»: 175 ₴, 2 покупки" data-play="ask">
+      <div class="field-q"><span class="q"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="typed">скільки на каву в жовтні</span></span></div>
+      <div class="answer"><div><b class="num">Кава у жовтні – <span data-tick="0">175 ₴</span>, 2 покупки</b><small>Відкрити в Аналітиці</small></div><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </div>
     <ul class="tries">
       <li>скільки на Уклон цього тижня</li>
@@ -147,24 +147,24 @@
   </section>
 </div>
 
-<section class="band" id="privacy">
-  <h2>Твої витрати лишаються на твоєму iPhone</h2>
+<section class="band" id="privacy" data-play="fill">
+  <h2>Твої витрати лишаються на твоєму <span class="hl">iPhone</span></h2>
   <ul>
-      <li><b>Без облікового запису</b><span>Відкрий застосунок і починай. Реєструватися нікуди не треба.</span></li>
-      <li><b>Дані не збираються</b><span>Без аналітики, реклами, стеження й сторонніх SDK.</span></li>
-      <li><b>Твій iCloud</b><span>Щоденна резервна копія за бажанням іде у твій iCloud, ми її не бачимо.</span></li>
+      <li class="rv" style="--i:4"><b>Без облікового запису</b><span>Відкрий застосунок і починай. Реєструватися нікуди не треба.</span></li>
+      <li class="rv" style="--i:5"><b>Дані не збираються</b><span>Без аналітики, реклами, стеження й сторонніх SDK.</span></li>
+      <li class="rv" style="--i:6"><b>Твій iCloud</b><span>Щоденна резервна копія за бажанням іде у твій iCloud, ми її не бачимо.</span></li>
   </ul>
   <a class="more" href="privacy.html">Політика конфіденційності</a>
 </section>
 
 <section class="links">
   <h2>А ще</h2>
-  <ul>
-      <li><a href="support.html#backup">Копія в iCloud <span>Раз на день, у твій iCloud</span></a></li>
-      <li><a href="support.html#csv">Імпорт з CSV <span>З банку чи іншого застосунку</span></a></li>
-      <li><a href="support.html#notifications">Сповіщення <span>План, звіт, підписки</span></a></li>
-      <li><a href="support.html#face-id">Блокування Face ID <span>Вимкнене, доки не ввімкнеш</span></a></li>
-      <li><a href="support.html#language">Українська й англійська <span>Перемикай у Налаштуваннях</span></a></li>
+  <ul data-play>
+      <li class="rv" style="--i:0"><a href="support.html#backup">Копія в iCloud <span>Раз на день, у твій iCloud</span></a></li>
+      <li class="rv" style="--i:1"><a href="support.html#csv">Імпорт з CSV <span>З банку чи іншого застосунку</span></a></li>
+      <li class="rv" style="--i:2"><a href="support.html#notifications">Сповіщення <span>План, звіт, підписки</span></a></li>
+      <li class="rv" style="--i:3"><a href="support.html#face-id">Блокування Face ID <span>Вимкнене, доки не ввімкнеш</span></a></li>
+      <li class="rv" style="--i:4"><a href="support.html#language">Українська й англійська <span>Перемикай у Налаштуваннях</span></a></li>
   </ul>
 </section>
 

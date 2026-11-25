@@ -32,8 +32,8 @@
 <link rel="icon" type="image/png" href="img/icon-96.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Commissioner-ExtraBold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=fca8123a">
-<script src="assets/site.js?v=fd4d7c83" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=826ccd1b">
+<script src="assets/site.js?v=1820e0b4" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinSight">
 <meta property="og:title" content="FinSight: private expense tracker for iPhone">
@@ -104,57 +104,57 @@
   </div>
 </section>
 
-<ul class="facts">
-    <li>Coming soon to the App Store</li>
-    <li>No account</li>
-    <li>Data Not Collected</li>
+<ul class="facts" data-play>
+    <li class="rv" style="--i:0">Coming soon to the App Store</li>
+    <li class="rv" style="--i:1">No account</li>
+    <li class="rv" style="--i:2">Data Not Collected</li>
 </ul>
 
-<div class="grid2" id="features">
-  <section class="card" id="apple-pay">
+<div class="grid2" id="features" data-play>
+  <section class="card rv" id="apple-pay">
     <h2>Apple Pay payments log themselves</h2>
     <p>A Shortcuts automation records each contactless Apple Pay payment, from any bank, without opening the app.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="day"><span>Yesterday</span><span class="num">₴1,248.00</span></div>
-      <div class="row"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Travel · €18.00<span class="tag">Apple Pay</span></small></div><div class="amt num">≈ ₴918.00<small>6:02 PM</small></div></div>
-      <div class="row"><span class="glyph" style="--k:var(--c-dining)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v5a2 2 0 0 0 4 0V2M7 2v14M13 2c-1.6 1.2-2.3 3.4-2.3 5.6H13V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Puzata Hata</b><small>Dining · cash</small></div><div class="amt num">₴245.00<small>1:15 PM</small></div></div>
-      <div class="row"><span class="glyph" style="--k:var(--c-coffee)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7h9v3.5A4 4 0 0 1 8 14.5H7a4 4 0 0 1-4-4V7Zm9 1h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 16h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>Aroma Kava</b><small>Coffee · cash</small></div><div class="amt num">₴85.00<small>8:15 AM</small></div></div>
+    <div class="demo" aria-hidden="true" data-play="log">
+      <div class="day"><span>Yesterday</span><span class="num" data-tick="0 330" data-at="150 1150">₴1,248.00</span></div>
+      <div class="row new"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Travel · €18.00<span class="tag">Apple Pay</span></small></div><div class="amt num">≈ ₴918.00<small>6:02 PM</small></div></div>
+      <div class="row" style="--i:1"><span class="glyph" style="--k:var(--c-dining)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2v5a2 2 0 0 0 4 0V2M7 2v14M13 2c-1.6 1.2-2.3 3.4-2.3 5.6H13V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Puzata Hata</b><small>Dining · cash</small></div><div class="amt num">₴245.00<small>1:15 PM</small></div></div>
+      <div class="row" style="--i:0"><span class="glyph" style="--k:var(--c-coffee)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7h9v3.5A4 4 0 0 1 8 14.5H7a4 4 0 0 1-4-4V7Zm9 1h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 16h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>Aroma Kava</b><small>Coffee · cash</small></div><div class="amt num">₴85.00<small>8:15 AM</small></div></div>
     </div>
   </section>
-  <section class="card" id="currencies">
+  <section class="card rv" id="currencies" style="--i:1">
     <h2>Paid in another currency</h2>
     <p>FinSight converts it at monobank’s public rate and marks it with ≈. Type what your bank charged and the ≈ goes.</p>
-    <div class="demo solo" aria-hidden="true">
-      <div class="row"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Travel · €18.00</small></div><div class="amt num">≈ ₴918.00<small>6:02 PM</small></div></div>
+    <div class="demo solo" aria-hidden="true" data-play="fx">
+      <div class="row"><span class="glyph" style="--k:var(--c-travel)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10.5 16 4.5l-3.4 10-2.8-3.8L2 10.5Zm7.8.2L16 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Airalo</b><small>Travel · €18.00</small></div><div class="amt num"><span class="fx"><span class="fx-from">€18.00</span><span class="fx-to" data-tick="0" data-at="700">≈ ₴918.00</span></span><small>6:02 PM</small></div></div>
     </div>
   </section>
 </div>
 
-<section class="card split" id="reports">
+<section class="card split rv" id="reports" data-play>
   <div class="copy">
     <h2>A report for every month, by itself</h2>
     <p>FinSight counts the figures on your iPhone. With Apple Intelligence, Apple’s on-device model adds a short comment.</p>
     <ul class="checks">
-          <li class="num">The largest category: Groceries, 31%</li>
-          <li class="num">The biggest purchase: ₴3,200.00 at Ukrzaliznytsia</li>
-          <li class="num">Subscriptions: ₴806 for 4 services</li>
+          <li class="num rv" style="--i:1">The largest category: Groceries, 31%<span class="bar" style="--v:0.31" aria-hidden="true"></span></li>
+          <li class="num rv" style="--i:2">The biggest purchase: ₴3,200.00 at Ukrzaliznytsia</li>
+          <li class="num rv" style="--i:3">Subscriptions: ₴806 for 4 services</li>
     </ul>
   </div>
   <div class="shot"><img src="img/screens/en-03-report.webp" alt="FinSight report for October 2026: ₴14,657.20, Groceries the largest category at 31%" width="610" height="1064" loading="lazy"></div>
 </section>
 
-<div class="grid2">
-  <section class="card phonecard" id="analytics">
+<div class="grid2" data-play>
+  <section class="card phonecard rv" id="analytics">
     <h2>See where the money went</h2>
     <p>Categories and shops for any period, set against the month before.</p>
     <div class="shot"><img src="img/screens/en-04-analytics.webp" alt="FinSight Analytics: where the money went in November, Shopping first" width="610" height="1064" loading="lazy"></div>
   </section>
-  <section class="card asks" id="search">
+  <section class="card asks rv" id="search" style="--i:1">
     <h2>Ask in plain words</h2>
     <p>Type a question in Search and FinSight answers it from your own expenses, on your iPhone.</p>
-    <div class="demo ask" role="img" aria-label="FinSight Search answering ‘spent on coffee in October’: ₴175, 2 purchases">
-      <div class="field-q"><span class="q"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>spent on coffee in October</span></div>
-      <div class="answer"><div><b class="num">Coffee in October – ₴175, 2 purchases</b><small>Open in Analytics</small></div><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="demo ask" role="img" aria-label="FinSight Search answering ‘spent on coffee in October’: ₴175, 2 purchases" data-play="ask">
+      <div class="field-q"><span class="q"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="typed">spent on coffee in October</span></span></div>
+      <div class="answer"><div><b class="num">Coffee in October – <span data-tick="0">₴175</span>, 2 purchases</b><small>Open in Analytics</small></div><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </div>
     <ul class="tries">
       <li>how much on Uklon this week</li>
@@ -164,24 +164,24 @@
   </section>
 </div>
 
-<section class="band" id="privacy">
-  <h2>Your spending stays on your iPhone</h2>
+<section class="band" id="privacy" data-play="fill">
+  <h2>Your spending stays on your <span class="hl">iPhone</span></h2>
   <ul>
-      <li><b>No account</b><span>Open the app and start. Nothing to sign up for.</span></li>
-      <li><b>Data Not Collected</b><span>No analytics, no ads, no tracking, no third-party SDKs.</span></li>
-      <li><b>Your own iCloud</b><span>An optional daily backup goes to your iCloud, which we cannot see.</span></li>
+      <li class="rv" style="--i:4"><b>No account</b><span>Open the app and start. Nothing to sign up for.</span></li>
+      <li class="rv" style="--i:5"><b>Data Not Collected</b><span>No analytics, no ads, no tracking, no third-party SDKs.</span></li>
+      <li class="rv" style="--i:6"><b>Your own iCloud</b><span>An optional daily backup goes to your iCloud, which we cannot see.</span></li>
   </ul>
   <a class="more" href="privacy.html">Read the privacy policy</a>
 </section>
 
 <section class="links">
   <h2>And also</h2>
-  <ul>
-      <li><a href="support.html#backup">iCloud backup <span>Once a day, to your iCloud</span></a></li>
-      <li><a href="support.html#csv">CSV import <span>From your bank or another app</span></a></li>
-      <li><a href="support.html#notifications">Notifications <span>Plan, report, subscriptions</span></a></li>
-      <li><a href="support.html#face-id">Face ID lock <span>Off until you turn it on</span></a></li>
-      <li><a href="support.html#language">Ukrainian and English <span>Switch in Settings</span></a></li>
+  <ul data-play>
+      <li class="rv" style="--i:0"><a href="support.html#backup">iCloud backup <span>Once a day, to your iCloud</span></a></li>
+      <li class="rv" style="--i:1"><a href="support.html#csv">CSV import <span>From your bank or another app</span></a></li>
+      <li class="rv" style="--i:2"><a href="support.html#notifications">Notifications <span>Plan, report, subscriptions</span></a></li>
+      <li class="rv" style="--i:3"><a href="support.html#face-id">Face ID lock <span>Off until you turn it on</span></a></li>
+      <li class="rv" style="--i:4"><a href="support.html#language">Ukrainian and English <span>Switch in Settings</span></a></li>
   </ul>
 </section>
 

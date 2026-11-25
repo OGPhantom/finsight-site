@@ -93,3 +93,136 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (window.ResizeObserver) new ResizeObserver(place).observe(hero);
   if (document.fonts) document.fonts.ready.then(place);
 })();
+
+// Motion. The markup is the final state; this rewinds each [data-play] block (.is-armed) and
+// plays it (.is-playing) once, when it enters the view. One IntersectionObserver for all of it.
+// Blocks: "" reveal only, "log" rows with a ticking total, "fx" € → ≈ ₴, "ask" typed search,
+// "fill" the privacy headline word by word. With reduced motion the CSS fades instead, no
+// figure counts and nothing types.
+(function () {
+  var blocks = document.querySelectorAll('[data-play]');
+  if (!blocks.length || !window.IntersectionObserver) return;
+  var still = reduceMotion.matches;
+  var lang = document.documentElement.lang || 'en';
+
+  // A figure in the text ("₴1,248.00", "1 248,00 ₴", "₴175") that counts up from data-tick's
+  // values to its own, at data-at milliseconds. The page language's Intl format must give back
+  // the exact text of the markup, or the figure is left alone.
+  function ticker(el) {
+    var text = el.textContent;
+    var match = /\d(?:[\d\s,.]*\d)?/.exec(text);
+    if (!match) return null;
+    var digits = match[0];
+    var decimals = /[.,]\d{2}$/.test(digits) ? 2 : 0;
+    var value = Number(digits.replace(/\D/g, '')) / Math.pow(10, decimals);
+    var format = new Intl.NumberFormat(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    if (format.format(value) !== digits) return null;
+    var head = text.slice(0, match.index);
+    var tail = text.slice(match.index + digits.length);
+    var steps = el.dataset.tick.split(' ').map(Number);
+    var at = (el.dataset.at || '0').split(' ').map(Number);
+    function show(v) { el.textContent = head + format.format(v) + tail; }
+    function run(from, to, ms) {
+      var start = null;
+      requestAnimationFrame(function frame(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / ms);
+        if (t < 1) { show(from + (to - from) * (1 - Math.pow(1 - t, 4))); requestAnimationFrame(frame); }
+        else if (to === value) el.textContent = text; // the markup's own text, byte for byte
+        else show(to);
+      });
+    }
+    return {
+      arm: function () { show(steps[0]); },
+      play: function () {
+        steps.forEach(function (from, k) {
+          var to = k + 1 < steps.length ? steps[k + 1] : value;
+          setTimeout(function () { run(from, to, 900); }, at[k] || 0);
+        });
+      }
+    };
+  }
+
+  function own(block, selector) {
+    return Array.prototype.filter.call(block.querySelectorAll(selector), function (el) {
+      return el.closest('[data-play]') === block;
+    });
+  }
+
+  // The privacy headline, one span per word (an element inside counts as one word).
+  function words(h) {
+    var i = 0;
+    Array.prototype.slice.call(h.childNodes).forEach(function (node) {
+      if (node.nodeType !== 3) { node.classList.add('w'); node.style.setProperty('--i', i++); return; }
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span');
+        w.className = 'w';
+        w.style.setProperty('--i', i++);
+        w.textContent = part;
+        frag.appendChild(w);
+      });
+      h.replaceChild(frag, node);
+    });
+  }
+
+  function start(block, ticks) {
+    void block.offsetWidth; // let the rewound state render before the transition starts
+    block.classList.remove('is-armed');
+    block.classList.add('is-playing');
+    ticks.forEach(function (t) { t.play(); });
+  }
+
+  // The search question types itself, the beam runs under the field, then the answer rises.
+  function ask(block, ticks) {
+    var typed = block.querySelector('.typed');
+    var text = typed.dataset.text;
+    var n = 0;
+    typed.classList.add('is-typing');
+    (function next() {
+      typed.textContent = text.slice(0, ++n);
+      if (n < text.length) { setTimeout(next, 35 + Math.random() * 30); return; }
+      setTimeout(function () {
+        typed.classList.remove('is-typing');
+        block.classList.add('is-beam');
+        setTimeout(function () { start(block, ticks); }, 350);
+      }, 250);
+    })();
+  }
+
+  var plays = [];
+  function play(block) {
+    var item = plays[block.dataset.playIndex];
+    if (block.dataset.play === 'ask' && !still) setTimeout(function () { ask(block, item.ticks); }, 300);
+    else start(block, item.ticks);
+  }
+
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      seen.unobserve(entry.target);
+      play(entry.target);
+    });
+  // The root reaches far above the view, so a block the reader jumped past (an anchor, the
+  // End key) counts as seen and plays out of sight instead of waiting there invisible.
+  }, { rootMargin: '100000px 0px -12% 0px' });
+
+  blocks.forEach(function (block) {
+    if (block.getBoundingClientRect().bottom < 0) return; // already scrolled past: leave it as it is
+    var ticks = still ? [] : own(block, '[data-tick]').map(ticker).filter(Boolean);
+    ticks.forEach(function (t) { t.arm(); });
+    if (block.dataset.play === 'fill' && !still) words(block.querySelector('h2'));
+    if (block.dataset.play === 'ask' && !still) {
+      var q = block.querySelector('.q');
+      var typed = block.querySelector('.typed');
+      q.style.minHeight = q.offsetHeight + 'px'; // the field keeps its height while it types
+      typed.dataset.text = typed.textContent;
+      typed.textContent = '';
+    }
+    block.dataset.playIndex = plays.push({ ticks: ticks }) - 1;
+    block.classList.add('is-armed');
+    seen.observe(block);
+  });
+})();
