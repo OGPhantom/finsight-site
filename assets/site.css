@@ -1164,6 +1164,17 @@ code {
   [data-play="fill"].is-playing h2 { transition: opacity 400ms linear; }
   [data-play="fx"].is-armed .fx-from { opacity: 1; }
   [data-play="fx"].is-playing .fx-from { opacity: 0; transition: opacity 400ms linear; }
+
+  /* Apple Pay: the tap's last moment holds still (the card at the reader, the ✓), then fades
+     into the banner, and the payment fades in at the top of the day. */
+  [data-play="pay"].is-armed .tap,
+  [data-play="pay"].is-playing .tap { visibility: visible; }
+  [data-play="pay"] .tap .wallet { transform: translateX(46px); }
+  [data-play="pay"] .tap .reader .waves { opacity: 0; }
+  [data-play="pay"] .tap .reader .ok { opacity: 1; }
+  [data-play="pay"].is-playing .tap { opacity: 0; transition: opacity 400ms linear 1300ms; }
+  [data-play="pay"].is-playing .banner { transition-delay: 1300ms; }
+  [data-play="pay"].is-playing .row.new { transition-delay: 1700ms; }
 }
 
 @keyframes caret { 50% { opacity: 0; } }

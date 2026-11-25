@@ -203,7 +203,9 @@ function phoneDo(action, el) {
 // Blocks: "" reveal only, "pay" the Apple Pay moment with a ticking total, "fx" € → ≈ ₴ in the
 // edit sheet, "ask" typed search, "fill" the privacy headline word by word, "phone" a live phone
 // (its first frame while armed, its scene when played). With reduced motion the CSS fades
-// instead, no figure counts, nothing types and the phones keep their finished frame.
+// instead, no figure counts, nothing types and the phones keep their finished frame; turned on
+// midway, the counting and the typing stop on their final text. Without IntersectionObserver
+// nothing is rewound: the page stays as the markup has it.
 (function () {
   var blocks = document.querySelectorAll('[data-play]');
   if (!blocks.length || !window.IntersectionObserver) return;
@@ -212,7 +214,7 @@ function phoneDo(action, el) {
 
   // A figure in the text ("₴1,248.00", "1 248,00 ₴", "₴175") that counts up from data-tick's
   // values to its own, at data-at milliseconds. The page language's Intl format must give back
-  // the exact text of the markup, or the figure is left alone.
+  // the exact text of the markup, or the figure is left alone. finish() stops it on that text.
   function ticker(el) {
     var text = el.textContent;
     var match = /\d(?:[\d\s,.]*\d)?/.exec(text);
@@ -220,16 +222,20 @@ function phoneDo(action, el) {
     var digits = match[0];
     var decimals = /[.,]\d{2}$/.test(digits) ? 2 : 0;
     var value = Number(digits.replace(/\D/g, '')) / Math.pow(10, decimals);
-    var format = new Intl.NumberFormat(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    var format;
+    try { format = new Intl.NumberFormat(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); } catch (e) { return null; }
     if (format.format(value) !== digits) return null;
     var head = text.slice(0, match.index);
     var tail = text.slice(match.index + digits.length);
     var steps = el.dataset.tick.split(' ').map(Number);
     var at = (el.dataset.at || '0').split(' ').map(Number);
+    var timers = [];
+    var done = false;
     function show(v) { el.textContent = head + format.format(v) + tail; }
     function run(from, to, ms) {
       var start = null;
       requestAnimationFrame(function frame(now) {
+        if (done) return;
         if (start === null) start = now;
         var t = Math.min(1, (now - start) / ms);
         if (t < 1) { show(from + (to - from) * (1 - Math.pow(1 - t, 4))); requestAnimationFrame(frame); }
@@ -238,12 +244,18 @@ function phoneDo(action, el) {
       });
     }
     return {
-      arm: function () { show(steps[0]); },
+      arm: function () { if (!done) show(steps[0]); },
       play: function () {
+        if (done) return;
         steps.forEach(function (from, k) {
           var to = k + 1 < steps.length ? steps[k + 1] : value;
-          setTimeout(function () { run(from, to, 900); }, at[k] || 0);
+          timers.push(setTimeout(function () { run(from, to, 900); }, at[k] || 0));
         });
+      },
+      finish: function () {
+        done = true;
+        timers.forEach(clearTimeout);
+        el.textContent = text;
       }
     };
   }
@@ -277,24 +289,34 @@ function phoneDo(action, el) {
     void block.offsetWidth; // let the rewound state render before the transition starts
     block.classList.remove('is-armed');
     block.classList.add('is-playing');
-    ticks.forEach(function (t) { t.play(); });
+    ticks.forEach(function (t) { if (still) t.finish(); else t.play(); });
   }
 
   // The search question types itself, the beam runs under the field, then the answer rises.
-  function ask(block, ticks) {
+  // item.asking stays true from the moment it is due until the answer starts.
+  function ask(block, item) {
     var typed = block.querySelector('.typed');
     var text = typed.dataset.text;
     var n = 0;
     typed.classList.add('is-typing');
     (function next() {
       typed.textContent = text.slice(0, ++n);
-      if (n < text.length) { setTimeout(next, 35 + Math.random() * 30); return; }
-      setTimeout(function () {
+      if (n < text.length) { item.timer = setTimeout(next, 35 + Math.random() * 30); return; }
+      item.timer = setTimeout(function () {
         typed.classList.remove('is-typing');
         block.classList.add('is-beam');
-        setTimeout(function () { start(block, ticks); }, 350);
+        item.timer = setTimeout(function () { item.asking = false; start(block, item.ticks); }, 350);
       }, 250);
     })();
+  }
+
+  // The question's whole text, at once (reduced motion turned on while it was due or typing).
+  function answer(block, item) {
+    clearTimeout(item.timer);
+    var typed = block.querySelector('.typed');
+    if (typed.dataset.text != null) typed.textContent = typed.dataset.text;
+    typed.classList.remove('is-typing');
+    if (item.asking) { item.asking = false; start(block, item.ticks); }
   }
 
   var plays = [];
@@ -302,12 +324,28 @@ function phoneDo(action, el) {
     var item = plays[block.dataset.playIndex];
     if (block.dataset.play === 'phone') {
       block.classList.remove('is-armed');
-      if (phoneKit && !still) phoneKit.play(block);
+      if (!still) phoneDo('play', block);
       return;
     }
-    if (block.dataset.play === 'ask' && !still) setTimeout(function () { ask(block, item.ticks); }, 300);
-    else start(block, item.ticks);
+    if (block.dataset.play === 'ask' && !still && item.typing) {
+      item.asking = true;
+      item.timer = setTimeout(function () { ask(block, item); }, 300);
+    } else {
+      if (block.dataset.play === 'ask') answer(block, item);
+      start(block, item.ticks);
+    }
   }
+
+  // Reduced motion turned on: every count and every question stops on its final text now
+  // (the CSS fades what is left; the kit finishes the phones by itself).
+  onReduceMotion(function () {
+    still = reduceMotion.matches;
+    if (!still) return;
+    plays.forEach(function (item) {
+      item.ticks.forEach(function (t) { t.finish(); });
+      if (item.block.dataset.play === 'ask') answer(item.block, item);
+    });
+  });
 
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -324,7 +362,7 @@ function phoneDo(action, el) {
     var ticks = still ? [] : own(block, '[data-tick]').map(ticker).filter(Boolean);
     ticks.forEach(function (t) { t.arm(); });
     if (block.dataset.play === 'fill' && !still) words(block.querySelector('h2'));
-    if (block.dataset.play === 'phone' && phoneKit && !still) phoneKit.reset(block);
+    if (block.dataset.play === 'phone' && !still) phoneDo('reset', block);
     if (block.dataset.play === 'ask' && !still) {
       var q = block.querySelector('.q');
       var typed = block.querySelector('.typed');
@@ -332,7 +370,7 @@ function phoneDo(action, el) {
       typed.dataset.text = typed.textContent;
       typed.textContent = '';
     }
-    block.dataset.playIndex = plays.push({ ticks: ticks }) - 1;
+    block.dataset.playIndex = plays.push({ block: block, ticks: ticks, typing: block.dataset.play === 'ask' && !still, asking: false, timer: 0 }) - 1;
     block.classList.add('is-armed');
     seen.observe(block);
   });
