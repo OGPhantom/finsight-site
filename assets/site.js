@@ -378,7 +378,7 @@ function phoneDo(action, el) {
     }
     var item = { block: block, ticks: ticks, typing: block.dataset.play === 'ask' && !still, asking: false, timer: 0 };
     block.dataset.playIndex = plays.push(item) - 1;
-    // A question asked from the buttons under the search takes the block over: its own scene stops
+    // A question asked from the buttons above the answer card takes the block over: its own scene stops
     // where it is, its figure on its final text, and never plays again.
     if (block.dataset.play === 'ask') {
       block.fsStop = function () {
@@ -394,43 +394,25 @@ function phoneDo(action, el) {
   });
 })();
 
-// Search: each question under the answer card is a button. A tap clears the field, types that
+// Search: each question above the answer card is a button (the list is hidden in the markup, so
+// without JavaScript there is nothing to press; this shows it). A tap clears the field, types that
 // question, runs the beam and raises its answer, counted from the demo month by the app's own rules
-// (data-a, written by compose.py); from the first tap the answer card is a polite live region, so
-// VoiceOver reads each new answer (not before: the first answer's figure counts up when it plays). With reduced motion the question appears at once and the answer cross-fades (300 ms).
-// The card keeps the height of its longest answer, so the buttons never move under the finger.
+// (data-a, written by compose.py); the button stays pressed (aria-pressed) until another is tapped.
+// From the first tap the answer card is a polite live region, so VoiceOver reads each new answer
+// (not before: the first answer's figure counts up when it plays). With reduced motion the question
+// appears at once and the answer cross-fades (300 ms). The buttons sit above the answer, so a longer
+// answer never moves them under the finger.
 (function () {
   var block = document.querySelector('[data-play="ask"]');
   var card = block && block.closest('.asks');
-  var buttons = card ? card.querySelectorAll('.tries button[data-a]') : [];
+  var list = card && card.querySelector('.tries');
+  var buttons = list ? list.querySelectorAll('button[data-a]') : [];
   if (!buttons.length) return;
   var typed = block.querySelector('.typed');
   var answerBox = block.querySelector('.answer');
   var answer = answerBox.querySelector('b');
   var timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-
-  // The tallest answer, measured on a hidden copy of the card at its current width (again after a
-  // resize), so the card shown, and the figure that counts in it, are never touched.
-  function hold() {
-    var probe = answerBox.cloneNode(true);
-    probe.removeAttribute('aria-live');
-    probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:' + answerBox.offsetWidth + 'px';
-    answerBox.parentNode.appendChild(probe);
-    var line = probe.querySelector('b');
-    var tallest = probe.offsetHeight;
-    buttons.forEach(function (button) {
-      line.textContent = button.dataset.a;
-      tallest = Math.max(tallest, probe.offsetHeight);
-    });
-    probe.parentNode.removeChild(probe);
-    answerBox.style.minHeight = tallest + 'px';
-  }
-  hold();
-  var resizing = 0;
-  addEventListener('resize', function () { clearTimeout(resizing); resizing = setTimeout(hold, 150); });
-  if (document.fonts) document.fonts.ready.then(hold);
 
   function ask(question, text) {
     answerBox.setAttribute('aria-live', 'polite');
@@ -470,6 +452,11 @@ function phoneDo(action, el) {
   }
 
   buttons.forEach(function (button) {
-    button.addEventListener('click', function () { ask(button.textContent, button.dataset.a); });
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', function () {
+      buttons.forEach(function (other) { other.setAttribute('aria-pressed', other === button ? 'true' : 'false'); });
+      ask(button.textContent, button.dataset.a);
+    });
   });
+  list.hidden = false;
 })();
