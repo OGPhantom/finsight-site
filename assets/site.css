@@ -1045,6 +1045,9 @@ h1.vh { font-size: inherit; }
   .band { padding: 56px var(--pad); }
   .links { padding: 24px 0 0; }
   .links a { font-size: 28px; }
+  /* Columns: every note starts at the same x. */
+  .links a { display: grid; grid-template-columns: 13em minmax(0, 1fr) auto; column-gap: 24px; }
+  .links a span { max-width: none; }
   .closing { padding-top: 56px; }
 }
 
