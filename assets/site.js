@@ -125,7 +125,8 @@ function phoneDo(action, el) {
     slides[n].removeAttribute('aria-hidden');
     slides[n].inert = false;
     if (lost) {
-      var target = slides[n].querySelector('a, button');
+      // A slide holds no control of its own: focus goes to the current dot.
+      var target = slides[n].querySelector('a, button') || dots[n];
       if (target) target.focus({ preventScroll: true });
     }
     for (var i = 0; i < slides.length; i++) {
@@ -165,11 +166,22 @@ function phoneDo(action, el) {
     track.addEventListener(type, function () { held = false; clearTimeout(resting); resting = setTimeout(settle, 150); }, { passive: true });
   });
 
-  // The controls sit right under the lowest button of the three copies (they share a row).
+  // The App Store plate sits under the text of the tallest slide (the copies share a row, so the
+  // plate never moves between slides), the controls 24 px under the plate, and each copy keeps
+  // that much room below its text (--reserve) before the phone.
+  var plate = hero.querySelector('.store');
   function place() {
     var bottom = 0;
-    copies.forEach(function (copy) { bottom = Math.max(bottom, copy.offsetTop + copy.offsetHeight); });
-    hero.style.setProperty('--controls-top', (bottom - (innerWidth >= 720 ? 92 : 76)) + 'px');
+    copies.forEach(function (copy) {
+      var last = copy.lastElementChild;
+      if (last) bottom = Math.max(bottom, last.offsetTop + last.offsetHeight);
+    });
+    var wide = innerWidth >= 720;
+    var plateTop = bottom + (wide ? 36 : 28);
+    var controlsTop = plateTop + (plate ? plate.offsetHeight + 24 : 0);
+    hero.style.setProperty('--plate-top', plateTop + 'px');
+    hero.style.setProperty('--controls-top', controlsTop + 'px');
+    hero.style.setProperty('--reserve', (controlsTop + 44 + (wide ? 64 : 32) - bottom) + 'px');
   }
 
   dots.forEach(function (dot, k) { dot.addEventListener('click', function () { go(k); }); });
@@ -200,12 +212,13 @@ function phoneDo(action, el) {
 
 // Motion. The markup is the final state; this rewinds each [data-play] block (.is-armed) and
 // plays it (.is-playing) once, when it enters the view. One IntersectionObserver for all of it.
-// Blocks: "" reveal only, "pay" the Apple Pay moment with a ticking total, "fx" € → ≈ ₴ in the
-// edit sheet, "ask" typed search, "fill" the privacy headline word by word, "phone" a live phone
-// (its first frame while armed, its scene when played). With reduced motion the CSS fades
-// instead, no figure counts, nothing types and the phones keep their finished frame; turned on
-// midway, the counting and the typing stop on their final text. Without IntersectionObserver
-// nothing is rewound: the page stays as the markup has it.
+// Blocks: "" reveal only, "mono" monobank's import with a ticking total, "pay" the Apple Pay
+// moment with a ticking total, "fx" € → ≈ ₴ in the edit sheet, "ask" typed search, "phone" a live
+// phone (its first frame while armed, its scene when played). Two scenes (mono, pay, fx) never
+// start together: one that would start while another plays waits for it to end. With reduced
+// motion the CSS fades instead, no figure counts, nothing types and the phones keep their finished
+// frame; turned on midway, the counting and the typing stop on their final text. Without
+// IntersectionObserver nothing is rewound: the page stays as the markup has it.
 (function () {
   var blocks = document.querySelectorAll('[data-play]');
   if (!blocks.length || !window.IntersectionObserver) return;
@@ -266,25 +279,6 @@ function phoneDo(action, el) {
     });
   }
 
-  // The privacy headline, one span per word (an element inside counts as one word).
-  function words(h) {
-    var i = 0;
-    Array.prototype.slice.call(h.childNodes).forEach(function (node) {
-      if (node.nodeType !== 3) { node.classList.add('w'); node.style.setProperty('--i', i++); return; }
-      var frag = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        var w = document.createElement('span');
-        w.className = 'w';
-        w.style.setProperty('--i', i++);
-        w.textContent = part;
-        frag.appendChild(w);
-      });
-      h.replaceChild(frag, node);
-    });
-  }
-
   function start(block, ticks) {
     void block.offsetWidth; // let the rewound state render before the transition starts
     block.classList.remove('is-armed');
@@ -336,6 +330,19 @@ function phoneDo(action, el) {
     }
   }
 
+  // Two scenes side by side would start in the same frame: the second waits until the first has
+  // played (about 2.5 s), and so on. Reveals and phones never wait.
+  var SCENES = { mono: 1, pay: 1, fx: 1 };
+  var sceneFree = 0;
+  function due(block) {
+    if (still || !SCENES[block.dataset.play]) { play(block); return; }
+    var now = Date.now();
+    var at = Math.max(now, sceneFree);
+    sceneFree = at + 2500;
+    if (at > now) setTimeout(function () { play(block); }, at - now);
+    else play(block);
+  }
+
   // Reduced motion turned on: every count and every question stops on its final text now
   // (the CSS fades what is left; the kit finishes the phones by itself).
   onReduceMotion(function () {
@@ -351,7 +358,7 @@ function phoneDo(action, el) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       seen.unobserve(entry.target);
-      play(entry.target);
+      due(entry.target);
     });
   // The root reaches far above the view, so a block the reader jumped past (an anchor, the
   // End key) counts as seen and plays out of sight instead of waiting there invisible.
@@ -361,7 +368,6 @@ function phoneDo(action, el) {
     if (block.getBoundingClientRect().bottom < 0) return; // already scrolled past: leave it as it is
     var ticks = still ? [] : own(block, '[data-tick]').map(ticker).filter(Boolean);
     ticks.forEach(function (t) { t.arm(); });
-    if (block.dataset.play === 'fill' && !still) words(block.querySelector('h2'));
     if (block.dataset.play === 'phone' && !still) phoneDo('reset', block);
     if (block.dataset.play === 'ask' && !still) {
       var q = block.querySelector('.q');
@@ -370,8 +376,100 @@ function phoneDo(action, el) {
       typed.dataset.text = typed.textContent;
       typed.textContent = '';
     }
-    block.dataset.playIndex = plays.push({ block: block, ticks: ticks, typing: block.dataset.play === 'ask' && !still, asking: false, timer: 0 }) - 1;
+    var item = { block: block, ticks: ticks, typing: block.dataset.play === 'ask' && !still, asking: false, timer: 0 };
+    block.dataset.playIndex = plays.push(item) - 1;
+    // A question asked from the buttons under the search takes the block over: its own scene stops
+    // where it is, its figure on its final text, and never plays again.
+    if (block.dataset.play === 'ask') {
+      block.fsStop = function () {
+        clearTimeout(item.timer);
+        item.asking = false;
+        item.typing = false;
+        item.ticks.forEach(function (t) { t.finish(); });
+        seen.unobserve(block);
+      };
+    }
     block.classList.add('is-armed');
     seen.observe(block);
+  });
+})();
+
+// Search: each question under the answer card is a button. A tap clears the field, types that
+// question, runs the beam and raises its answer, counted from the demo month by the app's own rules
+// (data-a, written by compose.py); from the first tap the answer card is a polite live region, so
+// VoiceOver reads each new answer (not before: the first answer's figure counts up when it plays). With reduced motion the question appears at once and the answer cross-fades (300 ms).
+// The card keeps the height of its longest answer, so the buttons never move under the finger.
+(function () {
+  var block = document.querySelector('[data-play="ask"]');
+  var card = block && block.closest('.asks');
+  var buttons = card ? card.querySelectorAll('.tries button[data-a]') : [];
+  if (!buttons.length) return;
+  var typed = block.querySelector('.typed');
+  var answerBox = block.querySelector('.answer');
+  var answer = answerBox.querySelector('b');
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  // The tallest answer, measured on a hidden copy of the card at its current width (again after a
+  // resize), so the card shown, and the figure that counts in it, are never touched.
+  function hold() {
+    var probe = answerBox.cloneNode(true);
+    probe.removeAttribute('aria-live');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:' + answerBox.offsetWidth + 'px';
+    answerBox.parentNode.appendChild(probe);
+    var line = probe.querySelector('b');
+    var tallest = probe.offsetHeight;
+    buttons.forEach(function (button) {
+      line.textContent = button.dataset.a;
+      tallest = Math.max(tallest, probe.offsetHeight);
+    });
+    probe.parentNode.removeChild(probe);
+    answerBox.style.minHeight = tallest + 'px';
+  }
+  hold();
+  var resizing = 0;
+  addEventListener('resize', function () { clearTimeout(resizing); resizing = setTimeout(hold, 150); });
+  if (document.fonts) document.fonts.ready.then(hold);
+
+  function ask(question, text) {
+    answerBox.setAttribute('aria-live', 'polite');
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (block.fsStop) block.fsStop();
+    typed.dataset.text = question;
+    block.classList.remove('is-beam', 'is-swapping');
+    if (reduceMotion.matches) {
+      typed.classList.remove('is-typing');
+      typed.textContent = question;
+      block.classList.remove('is-armed', 'is-playing');
+      block.classList.add('is-swapping');
+      later(function () { answer.textContent = text; block.classList.remove('is-swapping'); }, 150);
+      return;
+    }
+    block.classList.remove('is-playing');
+    block.classList.add('is-armed');
+    typed.textContent = '';
+    typed.classList.add('is-typing');
+    var n = 0;
+    (function next() {
+      typed.textContent = question.slice(0, ++n);
+      if (n < question.length) { later(next, 35 + Math.random() * 30); return; }
+      later(function () {
+        typed.classList.remove('is-typing');
+        void block.offsetWidth;
+        block.classList.add('is-beam');
+        later(function () {
+          answer.textContent = text;
+          void block.offsetWidth;
+          block.classList.remove('is-armed');
+          block.classList.add('is-playing');
+        }, 350);
+      }, 250);
+    })();
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { ask(button.textContent, button.dataset.a); });
   });
 })();

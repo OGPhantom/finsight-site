@@ -27,8 +27,9 @@
   --amber-ink: #8F5A00;
   --field-top: #3238C4;
   --field-bottom: #2B2FA8;
-  --band: #111218;            /* the privacy band */
-  --band-card: #1D1F2E;
+  --band: #1C1F7C;            /* the privacy band: the night field, in both themes */
+  --band-card: rgb(0 0 0 / 0.24);  /* the ledger panel on the band */
+  --band-line: rgb(255 255 255 / 0.14);
   --on-field: #FFFFFF;
   --on-field-2: rgb(255 255 255 / 0.86);
   --on-field-glass: rgb(255 255 255 / 0.16);
@@ -36,6 +37,11 @@
   --sheet: #FFFFFF;           /* the app's sheet, drawn in a card (the edit sheet) */
   --pill: #F1F2F6;            /* the app's pill fill: a sheet's ✕, a date chip */
   --positive: #2E7244;
+  /* The App Store plate: white on the field in both themes, so Apple's black badge keeps its ground. */
+  --plate: #FFFFFF;
+  --plate-hover: #EEF0F8;
+  --plate-ink: #111218;
+  --plate-muted: #5D6070;
 
   --c-groceries: #4A9A4E;
   --c-shopping: #8756B1;
@@ -57,7 +63,8 @@
   --lang-on: var(--card);     /* the current segment of the language switcher */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-over: cubic-bezier(0.34, 1.2, 0.64, 1); /* Wise's bars: a slight overshoot */
+  --ease-over: cubic-bezier(0.34, 1.2, 0.64, 1); /* a slight overshoot: the Apple Pay banner only */
+  --ease-fade: cubic-bezier(0.4, 0, 0.2, 1);     /* every opacity fade and colour change */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -75,8 +82,6 @@
     --amber-ink: #FFC861;
     --field-top: #252A9E;
     --field-bottom: #1C1F7C;
-    --band: #1C1F7C;
-    --band-card: rgb(0 0 0 / 0.24);
     --on-field-glass: rgb(255 255 255 / 0.14);
     --toggle: rgb(255 255 255 / 0.08);
     --sheet: #0E0F17;
@@ -219,17 +224,20 @@ img { max-width: 100%; }
   border-radius: 999px;
   color: var(--muted);
   text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 150ms var(--ease-fade);
 }
 
 @media (hover: hover) {
   .pages a:hover { color: var(--ink); }
 }
 
-.pages a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 600;
+.pages a[aria-current="page"] { color: var(--ink); }
+
+/* On a phone the home page leaves Privacy and Support to the footer: the hero starts higher. */
+@media (max-width: 719.98px) {
+  .home .pages { display: none; }
 }
 
 /* Language: Monzo's pill toggle, the same place on every page. */
@@ -505,8 +513,9 @@ code {
 
 .slide .copy { min-width: 0; padding-bottom: 32px; }
 
-/* Room under the button for the dots and arrows (placed there by site.js). */
-.has-controls .slide .copy { padding-bottom: 100px; }
+/* Room under the text for the App Store plate, and the dots and arrows under it (site.js measures
+   and places both; --reserve is that room). */
+.has-controls .slide .copy { padding-bottom: var(--reserve, 196px); }
 
 .vh {
   position: absolute;
@@ -518,53 +527,61 @@ code {
   white-space: nowrap;
 }
 
-.ctx {
-  margin: 0 0 12px;
-  color: var(--amber);
-  font-weight: 600;
-  font-size: 18px;
-}
+/* The visually hidden h1 takes the body's size, so it adds no size of its own to the page. */
+h1.vh { font-size: inherit; }
 
-.hero h1,
+/* Two lines set by hand (<br>) on every slide; the size follows the window's height too, so the
+   plate stays in the first screen of a short laptop. */
 .hero h2 {
   color: var(--on-field);
   font-weight: 800;
-  font-size: clamp(38px, 10vw, 64px);
-  line-height: 1.02;
+  font-size: clamp(38px, min(10vw, 8vh), 72px);
+  line-height: 1;
   letter-spacing: -0.015em;
   margin: 0;
+  text-wrap: wrap;
 }
 
 .hero .sub {
   margin: 18px 0 0;
   color: var(--on-field-2);
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.45;
   max-width: 30ch;
 }
 
-.pill {
+/* The App Store plate: Apple's badge as Apple ships it, 44 px high (the guidelines ask for 40 at
+   least), 11 px clear round it (a quarter of its height), and the release beside it; the whole
+   plate is the link. In the hero it sits under the copy of the tallest slide (site.js), outside
+   the slides, so it never moves when the slide changes; without JavaScript it follows the slides. */
+.store {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0 28px;
-  border-radius: 999px;
-  font-size: 17px;
-  font-weight: 600;
+  gap: 16px;
+  padding: 11px 22px 11px 11px;
+  border-radius: 22px;
+  background: var(--plate);
+  color: var(--plate-ink);
   text-decoration: none;
-}
-
-.pill.light {
-  background: #FFFFFF;
-  color: #111218;
-  margin-top: 28px;
-  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  text-align: left;
+  transition: background-color 150ms var(--ease-fade);
 }
 
 @media (hover: hover) {
-  .pill.light:hover { background: var(--amber); }
+  .store:hover { background: var(--plate-hover); }
 }
+
+.store img { display: block; flex: none; width: auto; height: 44px; max-width: none; }
+.store span { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.store small { font-size: 15px; line-height: 1.2; font-weight: 400; color: var(--plate-muted); }
+.store b { font-family: var(--font-display); font-size: 17px; line-height: 1.2; font-weight: 800; letter-spacing: -0.005em; }
+
+@media (max-width: 399.98px) {
+  .store { flex-direction: column; align-items: flex-start; gap: 11px; }
+}
+
+.hero .store { margin: 0 var(--pad) 32px; }
+.has-controls .store { position: absolute; top: var(--plate-top, auto); left: var(--pad); margin: 0; }
 
 /* A live phone (assets/phone.css, phone.js) shown from the top: the figure is the crop window
    (--crop device points of the 864) and the cut dissolves over --fade instead of ending hard.
@@ -644,42 +661,10 @@ code {
 .hero :focus-visible,
 .band :focus-visible { outline-color: var(--amber); }
 
-/* Pressed: every pill, arrow and link row gives a little. */
-.pill:active,
+/* Pressed: every pill, arrow, question and link row gives a little. */
 .button:active,
-.arrows button:active { transform: scale(0.97); }
-
-/* A line of plain facts under the hero, Monzo's badge row. */
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.facts li {
-  margin: 0;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--card);
-  font-size: 16px;
-  line-height: 1.3;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.facts li::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--amber);
-}
+.arrows button:active,
+.tries button:active { transform: scale(0.97); }
 
 /* Cards */
 .grid2 {
@@ -723,6 +708,17 @@ code {
 .card > .demo { margin-top: auto; }
 .card > p:has(+ .demo) { margin-bottom: 24px; }
 
+/* A footnote under a card's copy. */
+.card .copy > p.note { margin-top: 16px; font-size: 15px; line-height: 1.45; }
+
+/* monobank: the app's import notice fills to its first month, then today's rows of the card land
+   at the top of the day as its total ticks. The markup is the last moment. */
+.imp { display: grid; gap: 2px; margin: 10px 0 8px; padding: 14px 16px 16px; border-radius: 18px; background: var(--card); }
+.imp b { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.imp small { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.imp .track { display: block; height: 6px; margin-top: 10px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.imp .track i { display: block; width: 33.333%; height: 100%; border-radius: 3px; background: var(--indigo-fill); transform-origin: left center; }
+
 /* Apple Pay: the Wallet card meets the reader, the automation's banner drops in its place, and
    the payment lands at the top of yesterday. The markup is the last moment: banner and row. */
 .pay-top { display: grid; margin: 10px 0 4px; }
@@ -739,12 +735,12 @@ code {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  /* the app's own drawing of the Apple Pay card (OnboardingSourceCards), the same in both themes */
-  background: linear-gradient(100deg, #B9CCFF 0%, #D6C2FF 30%, #FFC4DA 58%, #FFD5A6 84%, #FFE7A3 100%);
-  color: #14151A;
+  /* a card in ink with its last digits (the Apple Pay guide's «Картка ••4417»), the same in both themes */
+  background: #111218;
+  color: #FFFFFF;
 }
 .wallet svg { display: block; }
-.wallet b { font-weight: 600; font-size: 13px; line-height: 1; }
+.wallet b { font-weight: 600; font-size: 13px; line-height: 1; letter-spacing: 0.02em; }
 .reader { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--indigo); box-shadow: inset 0 0 0 1px var(--line); }
 .reader > span { grid-area: 1 / 1; display: grid; }
 .reader .ok { color: var(--positive); opacity: 0; }
@@ -755,7 +751,7 @@ code {
 .banner span { display: block; font-size: 14px; line-height: 1.3; color: var(--muted); }
 
 /* Another currency: the top of the app's edit sheet for that payment, risen over the field. */
-.demo.edit { padding: 14px 0 0; overflow: hidden; background: linear-gradient(165deg, var(--field-top), var(--field-bottom)); }
+.demo.edit { padding: 14px 0 0; overflow: hidden; }
 .edit .sheet { padding: 6px 18px 2px; border-radius: 22px 22px 0 0; background: var(--sheet); color: var(--ink); }
 .edit .grab { display: block; width: 36px; height: 5px; margin: 0 auto 6px; border-radius: 3px; background: var(--line); }
 .edit p { margin: 0; }
@@ -767,8 +763,9 @@ code {
 .edit .sh-amt { margin-top: 6px; font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.2; white-space: nowrap; }
 .sh-amt .fx { justify-items: start; vertical-align: top; }
 .sh-amt .apx, .sh-amt .sign { font-weight: 700; font-size: 30px; }
-.sh-amt .apx { margin-right: 8px; color: var(--muted); }
-.sh-amt .sign { margin: 0 6px; color: var(--faint); }
+.sh-amt .apx { margin-right: 6px; color: var(--muted); }
+.sh-amt .sign { color: var(--faint); }
+.sh-amt .sign.trail { margin-left: 0.2em; }
 .edit .sh-est { margin-top: 6px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.3; color: var(--muted); }
 /* A row: glyph, label, value at the right; where the value does not fit beside the label it moves
    under it, still at the right (the app stacks its rows the same way at large text sizes). */
@@ -826,6 +823,8 @@ code {
 .row b { display: block; font-weight: 500; font-size: 16px; line-height: 1.3; white-space: nowrap; }
 .row small { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
 .row .tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: rgb(58 63 207 / 0.12); background: color-mix(in srgb, var(--indigo) 12%, transparent); color: var(--indigo); font-weight: 600; font-size: 13px; margin-left: 4px; white-space: nowrap; }
+/* «Pending», a bank hold: the app's grey pill. */
+.row .tag.wait { background: var(--line); color: var(--muted); }
 .row .amt { text-align: right; font-weight: 600; font-size: 16px; white-space: nowrap; }
 .row .amt small { color: var(--faint); font-weight: 400; font-size: 13px; }
 
@@ -839,60 +838,27 @@ code {
 }
 
 .split .shot.phone { margin: 0 calc(8px - var(--pad)); }
-.split .shot.phone .fs-phone { --crop: 520; max-width: 400px; }
+/* The report is cut in the gap under a whole highlight, never through a figure: the fade is set in
+   the phone's own points (--fp of the --crop), so it falls in that gap at every width. On a phone it
+   ends under the largest category's bar, beside the copy under the biggest purchase. */
+.split .shot.phone .fs-phone { --crop: 490; --fp: 32; --fade: calc(100% * var(--fp) / var(--crop)); max-width: 400px; }
 
-.checks {
-  list-style: none;
-  margin: 22px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
+.phonecard { overflow: hidden; display: flex; flex-direction: column; }
+/* The phone stands on the card itself, cut under the categories' shares; the hint under it says
+   what a pointer or a finger does there. */
+.phonecard .shot.phone { margin: 28px calc(8px - var(--pad)) 0; }
+.phonecard .shot.phone .fs-phone { --crop: 462; --fp: 16; --fade: calc(100% * var(--fp) / var(--crop)); max-width: 360px; }
+.phonecard .hint { max-width: none; margin: 12px 0 0; text-align: center; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.hint .by-touch { display: none; }
+@media (hover: none) {
+  .hint .by-pointer { display: none; }
+  .hint .by-touch { display: inline; }
 }
 
-.checks li {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 10px;
-  font-size: 17px;
-}
-
-.checks .bar {
-  grid-column: 2;
-  display: block;
-  height: 6px;
-  margin: 2px 0 4px;
-  border-radius: 3px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.checks .bar::after {
-  content: "";
-  display: block;
-  width: calc(var(--v) * 100%);
-  height: 100%;
-  border-radius: 3px;
-  background: var(--c-groceries);
-  transform-origin: left center;
-}
-
-.checks li::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  margin: 8px 0 0 4px;
-  border-radius: 50%;
-  background: var(--indigo);
-}
-
-.phonecard { padding-bottom: 0; overflow: hidden; display: flex; flex-direction: column; }
-/* The phone stands in an inset that runs to the card's bottom edge (edge to edge on a phone). */
-.phonecard .shot.phone { margin: 28px calc(-1 * var(--pad)) 0; padding: 20px 8px 0; background: var(--inset); }
-.phonecard .shot.phone .fs-phone { --crop: 500; max-width: 360px; }
-
-/* Search: the app's answer card, drawn. */
+/* Search: the app's answer card, drawn; a question below is a button that asks it. */
 .asks { display: flex; flex-direction: column; }
+.asks > p:has(+ .demo) { margin-bottom: 0; }
+.asks > .demo { margin-top: 28px; }
 .ask { padding: 16px; display: grid; gap: 12px; }
 .field-q { background: linear-gradient(165deg, var(--field-top), var(--field-bottom)); border-radius: 18px; padding: 14px; }
 .field-q .q { display: flex; align-items: center; gap: 8px; background: rgb(255 255 255 / 0.16); color: #FFFFFF; border-radius: 16px; padding: 10px 14px; font-size: 16px; line-height: 1.35; min-height: 44px; }
@@ -902,13 +868,31 @@ code {
 .answer small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
 .answer .go { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--indigo-fill); color: #FFFFFF; display: grid; place-items: center; }
 .tries { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.tries li { margin: 0; padding: 8px 14px; border-radius: 16px; line-height: 1.4; background: var(--inset); font-size: 15px; color: var(--ink); }
-.tries li::before { content: "“"; color: var(--faint); }
-.tries li::after { content: "”"; color: var(--faint); }
-:lang(uk) .tries li::before { content: "«"; }
-:lang(uk) .tries li::after { content: "»"; }
+.tries li { margin: 0; padding: 0; }
+.tries button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--inset);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-fade), transform 160ms var(--ease-out);
+}
+.tries button::before { content: "“"; color: var(--faint); }
+.tries button::after { content: "”"; color: var(--faint); }
+:lang(uk) .tries button::before { content: "«"; }
+:lang(uk) .tries button::after { content: "»"; }
 
-/* The privacy band: the one dark block on the page. */
+@media (hover: hover) {
+  .tries button:hover { background: var(--line); }
+}
+
+/* The privacy band: the one dark block on the page, the night field in both themes. */
 .band {
   background: var(--band);
   color: #FFFFFF;
@@ -918,34 +902,29 @@ code {
 }
 
 .band h2 { color: #FFFFFF; max-width: 24ch; }
-.band h2 .hl { color: var(--amber); }
 
-.band ul {
-  list-style: none;
+/* What happens to the data, as a ledger: one panel, a row per fact. */
+.ledger {
+  max-width: 640px;
   margin: 28px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.band li {
-  margin: 0;
-  background: var(--band-card);
+  padding: 4px 20px;
   border-radius: var(--r-inset);
-  padding: 20px;
+  background: var(--band-card);
 }
 
-.band li b {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 24px;
-  line-height: 1.1;
-  color: var(--amber);
+.ledger div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 24px;
+  padding: 14px 0;
+  font-size: 17px;
+  line-height: 1.4;
 }
 
-.band li span { display: block; margin-top: 6px; color: rgb(255 255 255 / 0.86); font-size: 16px; line-height: 1.45; }
+.ledger div + div { border-top: 1px solid var(--band-line); }
+.ledger dt { color: var(--on-field-2); }
+.ledger dd { margin: 0; font-weight: 600; color: #FFFFFF; }
 
 .band .more {
   display: inline-flex;
@@ -959,11 +938,11 @@ code {
 
 /* Monzo's big link list. */
 .links { padding: 16px 0 0; }
-.links h2 { font-size: clamp(24px, 6vw, 30px); }
 
 .links ul { list-style: none; margin: 12px 0 0; padding: 0; }
 .links li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 
+/* A row in ink with an indigo chevron; hover changes colour only. */
 .links a {
   display: flex;
   align-items: center;
@@ -972,13 +951,13 @@ code {
   padding: 10px 0;
   text-decoration: none;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(22px, 5.6vw, 36px);
+  font-weight: 800;
+  font-size: 22px;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  color: var(--indigo);
+  color: var(--ink);
   transform-origin: left center;
-  transition: transform 160ms var(--ease-out);
+  transition: color 150ms var(--ease-fade), transform 160ms var(--ease-out);
 }
 
 .links a:active { transform: scale(0.97); }
@@ -990,29 +969,23 @@ code {
   width: 11px;
   height: 11px;
   margin: 0 6px 0 auto;
-  border-top: 2.5px solid currentColor;
-  border-right: 2.5px solid currentColor;
+  border-top: 2.5px solid var(--indigo);
+  border-right: 2.5px solid var(--indigo);
   border-radius: 1px;
   transform: rotate(45deg);
-  transition: transform 220ms var(--ease-out);
 }
 
 .links a span {
   font-family: var(--font-text);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 15px;
   letter-spacing: 0;
   color: var(--muted);
   max-width: 26ch;
-  transition: color 160ms var(--ease-out);
 }
 
-.links li { transition: border-color 160ms var(--ease-out); }
-
 @media (hover: hover) {
-  .links li:hover { border-bottom-color: var(--indigo); }
-  .links a:hover span { color: var(--ink); }
-  .links a:hover::after { transform: translateX(6px) rotate(45deg); }
+  .links a:hover { color: var(--indigo); }
 }
 
 .closing {
@@ -1020,29 +993,28 @@ code {
   padding: 40px 16px 0;
 }
 
-.closing img { width: 80px; height: 80px; border-radius: 18px; display: block; margin: 0 auto 18px; }
+.closing > img { width: 80px; height: 80px; border-radius: 18px; display: block; margin: 0 auto 18px; }
 .closing p { margin: 10px 0 0; font-size: 19px; color: var(--muted); text-wrap: balance; }
+.closing .store { margin-top: 28px; }
 
 @media (min-width: 720px) {
   .home main { gap: 32px; }
-  .slide { grid-template-columns: 1.1fr 0.9fr; column-gap: 24px; padding: 64px var(--pad) 0; min-height: 560px; }
+  .slide { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: clamp(32px, 5vw, 80px); padding: 64px var(--pad) 0; min-height: 560px; }
   .slide .copy { grid-column: 1; grid-row: 1; padding-bottom: 64px; }
-  .has-controls .slide .copy { padding-bottom: 120px; }
   .slide .shot.phone { grid-column: 2; grid-row: 1 / -1; align-self: end; margin: 0; }
   .slide .shot.phone .fs-phone { --crop: 600; max-width: 380px; }
+  .hero .sub { font-size: 19px; }
   .controls { right: auto; justify-content: flex-start; gap: 20px; }
   .grid2 { grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { padding: 44px var(--pad); }
-  .hero h1, .hero h2 { max-width: 13ch; }
   .split { grid-template-columns: 1fr 0.85fr; gap: 32px; padding-bottom: 0; }
   .split .copy { align-self: center; padding-bottom: 44px; }
   .split .shot.phone { align-self: end; margin: 0; }
-  .split .shot.phone .fs-phone { --crop: 560; max-width: 360px; }
-  .phonecard .shot.phone { margin: 28px 0 0; padding: 28px 24px 0; border-radius: var(--r-inset) var(--r-inset) 0 0; }
-  .phonecard { padding-bottom: 0; }
+  .split .shot.phone .fs-phone { --crop: 626; max-width: 360px; }
+  .phonecard .shot.phone { margin: 28px 0 0; }
   .band { padding: 56px var(--pad); }
-  .band ul { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .links { padding: 24px 0 0; }
+  .links a { font-size: 28px; }
   .closing { padding-top: 56px; }
 }
 
@@ -1052,14 +1024,15 @@ code {
 
 /* Reduced motion: things change by fading, not by moving or growing. */
 @media (prefers-reduced-motion: reduce) {
-  .dots button::after, .links a::after { transition: background-color 300ms linear, opacity 300ms linear; }
-  .pill:active, .button:active, .arrows button:active, .links a:active { transform: none; opacity: 0.8; }
+  .dots button::after { transition: background-color 300ms var(--ease-fade); }
+  .button:active, .arrows button:active, .tries button:active, .links a:active { transform: none; opacity: 0.8; }
 }
 
 /* ───────────── motion ─────────────
    The markup is always the final state: without JavaScript, for crawlers and for VoiceOver every
    figure is real. site.js rewinds a [data-play] block (.is-armed) and plays it (.is-playing) when
-   it enters the view. Only opacity and transform move. Reduced motion fades instead. */
+   it enters the view. Only opacity and transform move; every fade eases (--ease-fade), every move
+   settles (--ease-quart), and only the Apple Pay banner overshoots. Reduced motion fades instead. */
 
 /* The currency row's amount: euros first, then ≈ hryvnias in the same place. */
 .fx { display: inline-grid; justify-items: end; overflow: hidden; }
@@ -1069,45 +1042,56 @@ code {
 [data-play="fx"].is-playing .fx-from { visibility: visible; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Cards, facts, privacy items and link rows rise in turn. */
+  /* Cards and link rows rise in turn. */
   .is-armed.rv,
   .is-armed .rv { opacity: 0; transform: translateY(20px); }
   .is-playing.rv,
   .is-playing .rv {
-    transition: opacity 760ms var(--ease-quart), transform 760ms var(--ease-quart);
+    transition: opacity 760ms var(--ease-fade), transform 760ms var(--ease-quart);
     transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  /* monobank: the notice fills to its first month (0–1.4 s), then today's rows land 70 ms apart
+     at the top of the day as its total ticks. */
+  [data-play="mono"].is-armed .track i { transform: scaleX(0); }
+  [data-play="mono"].is-playing .track i { transition: transform 1400ms var(--ease-quart); }
+  [data-play="mono"].is-armed .row.new { opacity: 0; transform: translateY(-12px); }
+  [data-play="mono"].is-playing .row.new {
+    transition: opacity 450ms var(--ease-fade), transform 600ms var(--ease-quart);
+    transition-delay: calc(1400ms + var(--i, 0) * 70ms);
   }
 
   /* Apple Pay: the card glides to the reader (0.2–0.9 s), the reader answers, the banner drops
      in its place (1.3 s), the payment lands at the top of the day (1.75 s) as the total ticks. */
   [data-play="pay"].is-armed .tap,
   [data-play="pay"].is-playing .tap { visibility: visible; }
-  [data-play="pay"].is-playing .tap { opacity: 0; transition: opacity 300ms linear 1300ms; }
+  [data-play="pay"].is-playing .tap { opacity: 0; transition: opacity 300ms var(--ease-fade) 1300ms; }
   [data-play="pay"].is-playing .wallet { transform: translateX(46px); transition: transform 700ms var(--ease-quart) 200ms; }
-  [data-play="pay"].is-playing .reader .waves { opacity: 0; transition: opacity 200ms linear 850ms; }
-  [data-play="pay"].is-playing .reader .ok { opacity: 1; transform: scale(1); transition: opacity 200ms linear 850ms, transform 400ms var(--ease-over) 850ms; }
+  [data-play="pay"].is-playing .reader .waves { opacity: 0; transition: opacity 200ms var(--ease-fade) 850ms; }
+  [data-play="pay"].is-playing .reader .ok { opacity: 1; transform: scale(1); transition: opacity 200ms var(--ease-fade) 850ms, transform 400ms var(--ease-quart) 850ms; }
   [data-play="pay"].is-armed .reader .ok { transform: scale(0.5); }
   [data-play="pay"].is-armed .banner { opacity: 0; transform: translateY(-18px) scale(0.96); }
-  [data-play="pay"].is-playing .banner { transition: opacity 300ms linear 1300ms, transform 600ms var(--ease-over) 1300ms; }
+  [data-play="pay"].is-playing .banner { transition: opacity 300ms var(--ease-fade) 1300ms, transform 600ms var(--ease-over) 1300ms; }
   [data-play="pay"].is-armed .row.new { opacity: 0; transform: translateY(-12px); }
-  [data-play="pay"].is-playing .row.new { transition: opacity 450ms var(--ease-quart) 1750ms, transform 600ms var(--ease-quart) 1750ms; }
+  [data-play="pay"].is-playing .row.new { transition: opacity 450ms var(--ease-fade) 1750ms, transform 600ms var(--ease-quart) 1750ms; }
   [data-play="pay"].is-armed .tag { opacity: 0; transform: scale(0.6); }
-  [data-play="pay"].is-playing .tag { transition: opacity 300ms linear 2250ms, transform 500ms var(--ease-over) 2250ms; }
+  [data-play="pay"].is-playing .tag { transition: opacity 300ms var(--ease-fade) 2250ms, transform 500ms var(--ease-quart) 2250ms; }
 
   /* The edit sheet's line about the rate comes once the amount has turned into hryvnias. */
   [data-play="fx"].is-armed .sh-est { opacity: 0; transform: translateY(6px); }
-  [data-play="fx"].is-playing .sh-est { transition: opacity 400ms linear 1500ms, transform 500ms var(--ease-quart) 1500ms; }
+  [data-play="fx"].is-playing .sh-est { transition: opacity 400ms var(--ease-fade) 1500ms, transform 500ms var(--ease-quart) 1500ms; }
 
   /* € → ≈ ₴ */
   [data-play="fx"].is-armed .fx-to { opacity: 0; transform: translateY(70%); }
   [data-play="fx"].is-playing .fx-from {
     opacity: 0;
     transform: translateY(-70%);
-    transition: opacity 350ms linear 600ms, transform 500ms var(--ease-quart) 600ms;
+    transition: opacity 350ms var(--ease-fade) 600ms, transform 500ms var(--ease-quart) 600ms;
   }
-  [data-play="fx"].is-playing .fx-to { transition: opacity 400ms linear 700ms, transform 600ms var(--ease-quart) 700ms; }
+  [data-play="fx"].is-playing .fx-to { transition: opacity 400ms var(--ease-fade) 700ms, transform 600ms var(--ease-quart) 700ms; }
 
-  /* Search: the question types itself, a short indigo beam, then the answer rises. */
+  /* Search: the question types itself, a short indigo beam, then the answer rises. A question
+     below asks again the same way (site.js). */
   .typed.is-typing::after {
     content: "";
     display: inline-block;
@@ -1133,38 +1117,28 @@ code {
   }
   [data-play="ask"].is-beam .field-q::after { animation: beam 700ms var(--ease-quart); }
   [data-play="ask"].is-armed .answer { opacity: 0; transform: translateY(14px) scale(0.98); }
-  [data-play="ask"].is-playing .answer { transition: opacity 450ms linear, transform 600ms var(--ease-quart); }
-
-  /* The report's bar fills with a slight overshoot. */
-  .is-armed .bar::after { transform: scaleX(0); }
-  .is-playing .bar::after { transition: transform 1400ms var(--ease-over) 500ms; }
-
-  /* The privacy headline fills word by word; the last word is amber. */
-  [data-play="fill"].is-armed .w { opacity: 0.2; }
-  [data-play="fill"].is-playing .w { transition: opacity 500ms linear; transition-delay: calc(150ms + var(--i, 0) * 110ms); }
+  [data-play="ask"].is-playing .answer { transition: opacity 450ms var(--ease-fade), transform 600ms var(--ease-quart); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .is-armed.rv,
   .is-armed .rv,
+  [data-play="mono"].is-armed .row.new,
   [data-play="pay"].is-armed .banner,
   [data-play="pay"].is-armed .row.new,
   [data-play="fx"].is-armed .sh-est,
   [data-play="fx"].is-armed .fx-to,
-  [data-play="ask"].is-armed .answer,
-  .is-armed .bar,
-  [data-play="fill"].is-armed h2 { opacity: 0; }
+  [data-play="ask"].is-armed .answer { opacity: 0; }
   .is-playing.rv,
   .is-playing .rv,
+  [data-play="mono"].is-playing .row.new,
   [data-play="pay"].is-playing .banner,
   [data-play="pay"].is-playing .row.new,
   [data-play="fx"].is-playing .sh-est,
   [data-play="fx"].is-playing .fx-to,
-  [data-play="ask"].is-playing .answer,
-  .is-playing .bar,
-  [data-play="fill"].is-playing h2 { transition: opacity 400ms linear; }
+  [data-play="ask"].is-playing .answer { transition: opacity 400ms var(--ease-fade); }
   [data-play="fx"].is-armed .fx-from { opacity: 1; }
-  [data-play="fx"].is-playing .fx-from { opacity: 0; transition: opacity 400ms linear; }
+  [data-play="fx"].is-playing .fx-from { opacity: 0; transition: opacity 400ms var(--ease-fade); }
 
   /* Apple Pay: the tap's last moment holds still (the card at the reader, the ✓), then fades
      into the banner, and the payment fades in at the top of the day. */
@@ -1173,9 +1147,16 @@ code {
   [data-play="pay"] .tap .wallet { transform: translateX(46px); }
   [data-play="pay"] .tap .reader .waves { opacity: 0; }
   [data-play="pay"] .tap .reader .ok { opacity: 1; }
-  [data-play="pay"].is-playing .tap { opacity: 0; transition: opacity 400ms linear 1300ms; }
+  [data-play="pay"].is-playing .tap { opacity: 0; transition: opacity 400ms var(--ease-fade) 1300ms; }
   [data-play="pay"].is-playing .banner { transition-delay: 1300ms; }
   [data-play="pay"].is-playing .row.new { transition-delay: 1700ms; }
+
+  /* monobank: the notice holds its first month; the rows fade in. */
+  [data-play="mono"].is-playing .row.new { transition-delay: 600ms; }
+
+  /* Search: a question asked from the buttons cross-fades its answer in 300 ms. */
+  .ask .answer { transition: opacity 150ms var(--ease-fade); }
+  [data-play="ask"].is-swapping .answer { opacity: 0; }
 }
 
 @keyframes caret { 50% { opacity: 0; } }
@@ -1216,6 +1197,10 @@ code {
 }
 
 .foot p { margin: 0; }
+
+/* Apple's credit line, asked for wherever the App Store badge is used; on every page, so the footer
+   stays the same everywhere. */
+.foot .legal { margin-top: 8px; max-width: 72ch; }
 
 /* ───────────── redirect page ───────────── */
 
