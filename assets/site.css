@@ -716,7 +716,7 @@ h1.vh { font-size: inherit; }
 .grid2 .card > p { max-width: 40ch; }
 
 /* A footnote under a card's copy. */
-.card .copy > p.note { margin-top: 16px; font-size: 15px; line-height: 1.45; }
+.card .copy > p.note { margin-top: 16px; max-width: 44ch; font-size: 15px; line-height: 1.45; }
 
 /* monobank: the app's import notice fills to its first month, then today's rows of the card land
    at the top of the day as its total ticks. The markup is the last moment. */
@@ -888,6 +888,11 @@ h1.vh { font-size: inherit; }
 .field-q .q svg { flex: none; width: 18px; height: 18px; }
 .answer { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border-radius: 18px; padding: 14px 16px; }
 .answer b { display: block; font-weight: 600; font-size: 17px; line-height: 1.3; }
+/* The shown answer and every other possible one share one grid cell (the others hidden), so the card
+   keeps the tallest answer's height and nothing moves when a question is tapped. */
+.answer > div { display: grid; min-width: 0; }
+.answer > div > div { grid-area: 1 / 1; align-self: center; }
+.answer .sz { visibility: hidden; }
 .answer small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
 .answer .go { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--indigo-fill); color: #FFFFFF; display: grid; place-items: center; }
 .tries { list-style: none; margin: 24px 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -917,6 +922,7 @@ h1.vh { font-size: inherit; }
 
 /* The question asked last. */
 .tries button[aria-pressed="true"] { background: var(--indigo-fill); color: #FFFFFF; }
+@media (max-width: 719.98px) { .tries button { font-size: 15px; padding-inline: 14px; } }
 .tries button[aria-pressed="true"]::before,
 .tries button[aria-pressed="true"]::after { color: rgb(255 255 255 / 0.7); }
 
@@ -1043,7 +1049,7 @@ h1.vh { font-size: inherit; }
 .closing > img { width: 80px; height: 80px; border-radius: 18px; display: block; margin: 0 auto 18px; }
 /* The hero's size: two lines set by hand, the page's bookend. */
 .closing h2 { font-size: clamp(38px, min(10vw, 8vh), 72px); line-height: 1; letter-spacing: -0.015em; }
-.closing p { margin: 10px 0 0; font-size: 19px; color: var(--muted); text-wrap: balance; }
+.closing p { margin: 20px 0 0; font-size: 19px; color: var(--muted); text-wrap: balance; }
 .closing .store { margin-top: 28px; }
 
 @media (min-width: 720px) {
