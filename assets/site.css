@@ -1035,6 +1035,8 @@ h1.vh { font-size: inherit; }
 }
 
 .closing > img { width: 80px; height: 80px; border-radius: 18px; display: block; margin: 0 auto 18px; }
+/* The hero's size: two lines set by hand, the page's bookend. */
+.closing h2 { font-size: clamp(38px, min(10vw, 8vh), 72px); line-height: 1; letter-spacing: -0.015em; }
 .closing p { margin: 10px 0 0; font-size: 19px; color: var(--muted); text-wrap: balance; }
 .closing .store { margin-top: 28px; }
 
