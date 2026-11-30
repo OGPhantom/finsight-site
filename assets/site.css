@@ -576,7 +576,13 @@ h1.vh { font-size: inherit; }
 .store small { font-size: 15px; line-height: 1.2; font-weight: 400; color: var(--plate-muted); }
 .store b { font-family: var(--font-display); font-size: 17px; line-height: 1.2; font-weight: 800; letter-spacing: -0.005em; }
 
+/* Below 400 px the row tightens (288 px with the release beside the badge, in a 299 px column at
+   375); below 364 px the release goes under the badge. The badge keeps 11 px clear on every side. */
 @media (max-width: 399.98px) {
+  .store { gap: 12px; padding-right: 16px; }
+}
+
+@media (max-width: 363.98px) {
   .store { flex-direction: column; align-items: flex-start; gap: 11px; }
 }
 
