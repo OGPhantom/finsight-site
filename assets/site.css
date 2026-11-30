@@ -936,6 +936,20 @@ h1.vh { font-size: inherit; }
   text-decoration-color: rgb(255 255 255 / 0.5);
 }
 
+/* On a phone every row of the ledger stacks alike, the fact under its label. */
+@media (max-width: 719.98px) {
+  .ledger div { flex-direction: column; gap: 2px; }
+}
+
+/* On a wide screen the heading and the link on the left, the ledger on the right. The left column
+   never breaks a hand-set line of the heading: below about 1220 px the ledger gives way instead. */
+@media (min-width: 1100px) {
+  .band { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 540px); grid-template-rows: auto 1fr; column-gap: 72px; align-items: start; }
+  .band h2 { grid-column: 1; grid-row: 1; max-width: none; }
+  .band .more { grid-column: 1; grid-row: 2; align-self: end; }
+  .ledger { grid-column: 2; grid-row: 1 / span 2; margin: 0; max-width: none; }
+}
+
 /* Monzo's big link list. */
 .links { padding: 16px 0 0; }
 
