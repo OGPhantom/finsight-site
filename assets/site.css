@@ -35,7 +35,7 @@
   --on-field-glass: rgb(255 255 255 / 0.16);
   --toggle: rgb(17 18 24 / 0.06);
   --sheet: #FFFFFF;           /* the app's sheet, drawn in a card (the edit sheet) */
-  --pill: #F1F2F6;            /* the app's pill fill: a sheet's ✕, a date chip */
+  --pill: #F1F2F6;            /* the app's pill fill: a sheet's ✕ */
   --positive: #2E7244;
   /* The App Store plate: white on the field in both themes, so Apple's black badge keeps its ground. */
   --plate: #FFFFFF;
@@ -707,6 +707,7 @@ h1.vh { font-size: inherit; }
 /* Cards side by side are as tall as each other; the drawing sits on the bottom edge. */
 .card > .demo { margin-top: auto; }
 .card > p:has(+ .demo) { margin-bottom: 24px; }
+.grid2 .card > p { max-width: 40ch; }
 
 /* A footnote under a card's copy. */
 .card .copy > p.note { margin-top: 16px; font-size: 15px; line-height: 1.45; }
@@ -750,8 +751,11 @@ h1.vh { font-size: inherit; }
 .banner b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
 .banner span { display: block; font-size: 14px; line-height: 1.3; color: var(--muted); }
 
-/* Another currency: the top of the app's edit sheet for that payment, risen over the field. */
+/* Another currency: the top of the app's edit sheet for that payment, risen from the card's bottom
+   edge like the phones. */
+#currencies { padding-bottom: 0; overflow: hidden; }
 .demo.edit { padding: 14px 0 0; overflow: hidden; }
+#currencies .demo.edit { border-radius: var(--r-inset) var(--r-inset) 0 0; }
 .edit .sheet { padding: 6px 18px 2px; border-radius: 22px 22px 0 0; background: var(--sheet); color: var(--ink); }
 .edit .grab { display: block; width: 36px; height: 5px; margin: 0 auto 6px; border-radius: 3px; background: var(--line); }
 .edit p { margin: 0; }
@@ -776,7 +780,7 @@ h1.vh { font-size: inherit; }
 .sh-row .v i { display: flex; color: var(--faint); }
 .sh-row .glyph { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgb(127 127 127 / 0.14); background: color-mix(in srgb, var(--k) 16%, transparent); color: var(--k); }
 .sh-row .glyph svg { width: 15px; height: 15px; }
-.sh-row .chip { padding: 6px 12px; border-radius: 10px; background: var(--pill); }
+.sh-row:last-child { border-bottom: 0; }
 
 /* Expense rows drawn as the app draws them. */
 .demo {
